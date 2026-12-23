@@ -2,7 +2,28 @@
 
 > Curated Scandinavian-modern & artisanal furniture marketplace built with **Python (Flask)**, **Boto3**, **Amazon DynamoDB**, **Amazon SNS**, **Amazon EC2**, and **AWS IAM Instance Profiles**.
 
+**Live Public Demo:** [https://charangamkonda-dotcom.github.io/furnishfusion/](https://charangamkonda-dotcom.github.io/furnishfusion/)
+
 *(Project supplied as "Furnishfunsion stylish furniture marketplace" — branded cleanly as **FurnishFusion**.)*
+
+---
+
+## Screenshots
+
+### Homepage Hero
+![FurnishFusion Homepage Hero](screenshots/01-hero-homepage.png)
+
+### Featured Pieces
+![FurnishFusion Featured Pieces](screenshots/02-featured-pieces.png)
+
+### Marketplace Collection & Filters
+![FurnishFusion Collection](screenshots/03-marketplace-collection.png)
+
+### Shopping Bag & Checkout
+![FurnishFusion Shopping Bag](screenshots/04-shopping-bag.png)
+
+### Studio Operations Console & AWS Architecture
+![FurnishFusion Studio Console AWS](screenshots/05-studio-console-aws.png)
 
 ---
 
