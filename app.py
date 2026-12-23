@@ -50,10 +50,11 @@ logging.basicConfig(
 logger = logging.getLogger("furnishfusion")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
-DEMO_DATA_PATH = os.path.join(INSTANCE_DIR, "demo_data.json")
+INSTANCE_DIR = "/tmp/furnishfusion"
+DEMO_DATA_PATH = os.path.join(
+    INSTANCE_DIR, "demo_data.json"
+)
 os.makedirs(INSTANCE_DIR, exist_ok=True)
-
 app = Flask(
     __name__,
     template_folder=os.path.join(BASE_DIR, "templates"),
