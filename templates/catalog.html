@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Collection — FurnishFusion Marketplace{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ url_for('index') }}">Home</a> <span>/</span> <span>Collection</span>
+    </nav>
+    <h1>The Marketplace Collection</h1>
+    <p>Filter by room, architectural style, natural material, or price range to compose your ideal space.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="filter-pills" id="categoryPills" role="tablist" aria-label="Filter by room category">
+      <button type="button" class="pill-btn {% if not initial_category %}active{% endif %}" data-category="All">All Rooms</button>
+      {% for cat in categories %}
+        <button type="button" class="pill-btn {% if initial_category == cat %}active{% endif %}" data-category="{{ cat }}">{{ cat }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="catalog-toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="catalogSearch" placeholder="Search sofas, walnut, travertine, dining..." value="{{ initial_query }}" aria-label="Search furniture catalog">
+      </div>
+      <div class="flex-gap">
+        <span class="text-sm text-muted" id="catalogCount">Loading collection...</span>
+        <select id="catalogSort" class="form-select" style="width: auto; min-width: 190px;" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+          <option value="newest">Newest Arrivals</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="catalog-layout">
+      <aside class="filter-panel" aria-label="Advanced Filters">
+        <div class="filter-group">
+          <label class="group-title" for="filterStyle">Design Style</label>
+          <select id="filterStyle" class="form-select">
+            <option value="All">All Styles</option>
+            {% for s in styles %}
+              <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="group-title" for="filterMaterial">Primary Material</label>
+          <select id="filterMaterial" class="form-select">
+            <option value="All">All Materials</option>
+            {% for m in materials %}
+              <option value="{{ m }}">{{ m }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="group-title" for="filterMaxPrice">Max Price: <strong id="maxPriceLabel">$6,000</strong></label>
+          <input type="range" id="filterMaxPrice" min="400" max="6000" step="100" value="6000" style="width: 100%; accent-color: var(--accent);">
+          <div class="flex-between text-xs text-muted mt-1">
+            <span>$400</span>
+            <span>$6,000</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="checkbox-line">
+            <input type="checkbox" id="filterInStock">
+            <span>In stock &amp; ready to ship</span>
+          </label>
+        </div>
+
+        <button type="button" id="resetFiltersBtn" class="btn btn-ghost btn-sm btn-block">Reset All Filters</button>
+      </aside>
+
+      <div>
+        <div class="products-grid" id="catalogGrid"></div>
+        <div class="empty-state mt-2" id="catalogEmpty" style="display: none;">
+          <h3>No matching pieces found</h3>
+          <p>Try clearing a filter or broadening your search keyword to explore our full curated collection.</p>
+          <button type="button" class="btn btn-primary" onclick="document.getElementById('resetFiltersBtn').click()">View All Furniture</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.FFApp.initCatalogPage("{{ initial_category }}", "{{ initial_query }}");
+  });
+</script>
+{% endblock %}

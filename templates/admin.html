@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% block title %}Studio Operations Console — FurnishFusion{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container flex-between">
+    <div>
+      <nav class="breadcrumbs"><a href="{{ url_for('index') }}">Home</a> <span>/</span> <span>Studio Console</span></nav>
+      <h1>Studio Operations Console</h1>
+      <p>Manage catalog inventory, fulfill customer orders, answer bespoke inquiries, and audit Amazon SNS event dispatches.</p>
+    </div>
+    <span class="mode-pill {% if app_mode == 'aws' %}aws{% endif %}" style="display:inline-flex; padding: 0.45rem 0.95rem; font-size: 0.76rem;">
+      {% if app_mode == 'aws' %}AWS Mode · DynamoDB + SNS{% else %}Local Demo Mode · JSON Store{% endif %}
+    </span>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    {% if not current_user or current_user.role != 'admin' %}
+      <div class="card" style="max-width: 600px; margin: 1.5rem auto; text-align: center; padding: 2.75rem 2rem;">
+        <span class="badge badge-accent mb-2">Curator Access Required</span>
+        <h2>Sign in as Studio Admin</h2>
+        <p class="mt-1">The Operations Console provides full CRUD control over DynamoDB inventory, order fulfillment status updates, and SNS notification logs.</p>
+        <div class="demo-creds mt-3" style="text-align: left;">
+          <div class="demo-cred-row">
+            <span><strong>Email:</strong> <span class="mono">admin@furnishfusion.studio</span></span>
+            <span><strong>Password:</strong> <span class="mono">Admin@2026</span></span>
+          </div>
+        </div>
+        <div class="flex-gap mt-3" style="justify-content: center;">
+          <button type="button" class="btn btn-accent" id="quickAdminLoginBtn">Sign In as Curator Admin</button>
+          <a href="{{ url_for('auth_page') }}" class="btn btn-ghost">Go to Sign-In Page</a>
+        </div>
+      </div>
+    {% else %}
+      <div class="kpi-grid" id="adminKpiGrid">
+        <div class="kpi-card">
+          <div class="kpi-label">Active Revenue</div>
+          <div class="kpi-value" id="kpiRevenue">—</div>
+          <div class="kpi-sub"><span id="kpiActiveOrders">0</span> active orders</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Catalog Pieces</div>
+          <div class="kpi-value" id="kpiProducts">—</div>
+          <div class="kpi-sub"><span id="kpiLowStock">0</span> low stock alerts (&le; 3)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bespoke Inquiries</div>
+          <div class="kpi-value" id="kpiInquiries">—</div>
+          <div class="kpi-sub"><span id="kpiPendingInq">0</span> awaiting review</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">SNS Events Logged</div>
+          <div class="kpi-value" id="kpiNotifications">—</div>
+          <div class="kpi-sub" id="kpiSnsChannel">—</div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="inventoryTab">Inventory (CRUD)</button>
+        <button type="button" class="tab-btn" data-tab="adminOrdersTab">Orders &amp; Dispatch</button>
+        <button type="button" class="tab-btn" data-tab="inquiriesTab">Design Inquiries</button>
+        <button type="button" class="tab-btn" data-tab="snsTab">SNS Event Log</button>
+        <button type="button" class="tab-btn" data-tab="awsTab">AWS Architecture</button>
+      </div>
+
+      <!-- Inventory CRUD Tab -->
+      <div class="tab-pane active" id="inventoryTab">
+        <div class="flex-between mb-2">
+          <h3>Furniture Catalog Management</h3>
+          <button type="button" class="btn btn-accent btn-sm" id="addProductBtn">+ Add New Piece</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Piece</th>
+                <th>SKU</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Rating</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Orders Management Tab -->
+      <div class="tab-pane" id="adminOrdersTab">
+        <h3 class="mb-2">Customer Orders &amp; Fulfillment</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Update Status (Triggers SNS)</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Inquiries Tab -->
+      <div class="tab-pane" id="inquiriesTab">
+        <h3 class="mb-2">Bespoke Consultation Inquiries</h3>
+        <div id="adminInquiriesList"></div>
+      </div>
+
+      <!-- SNS Event Log Tab -->
+      <div class="tab-pane" id="snsTab">
+        <div class="flex-between mb-2">
+          <div>
+            <h3>Amazon SNS Notification Dispatch Log</h3>
+            <p class="text-sm text-muted">Every order, status update, low-stock alert, inquiry, and new listing publishes through the SNS service layer.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="sendTestSnsBtn">Send Test SNS Event</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Event Type</th>
+                <th>Subject &amp; Message</th>
+                <th>Channel</th>
+                <th>Message ID</th>
+              </tr>
+            </thead>
+            <tbody id="adminSnsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- AWS Architecture Tab -->
+      <div class="tab-pane" id="awsTab">
+        <div class="card">
+          <h3>Active Environment &amp; AWS Configuration</h3>
+          <div class="alert alert-info mt-2">{{ mode_reason }}</div>
+          <div class="spec-grid mt-2">
+            <div class="spec-item"><span>Active Mode</span><strong>{{ app_mode | upper }}</strong></div>
+            <div class="spec-item"><span>AWS Region</span><strong class="mono">{{ aws_region }}</strong></div>
+            <div class="spec-item"><span>SNS Topic ARN</span><strong class="mono" style="word-break: break-all;">{{ sns_topic_arn }}</strong></div>
+            <div class="spec-item"><span>Authentication</span><strong>IAM Instance Profile (Zero hardcoded keys)</strong></div>
+          </div>
+
+          <h4 class="mt-4 mb-1">Configured Amazon DynamoDB Tables</h4>
+          <div class="table-wrap mt-1">
+            <table class="data-table">
+              <thead>
+                <tr><th>Logical Entity</th><th>DynamoDB Table Name</th><th>Primary Key</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Products</td><td class="mono">{{ table_names.products }}</td><td class="mono">PK: product_id (S)</td></tr>
+                <tr><td>Users</td><td class="mono">{{ table_names.users }}</td><td class="mono">PK: user_id (S) · GSI: EmailIndex</td></tr>
+                <tr><td>Carts</td><td class="mono">{{ table_names.carts }}</td><td class="mono">PK: user_id (S), SK: item_key (S)</td></tr>
+                <tr><td>Wishlists</td><td class="mono">{{ table_names.wishlists }}</td><td class="mono">PK: user_id (S), SK: product_id (S)</td></tr>
+                <tr><td>Orders</td><td class="mono">{{ table_names.orders }}</td><td class="mono">PK: order_id (S) · GSI: UserOrdersIndex</td></tr>
+                <tr><td>Reviews</td><td class="mono">{{ table_names.reviews }}</td><td class="mono">PK: product_id (S), SK: review_id (S)</td></tr>
+                <tr><td>Inquiries</td><td class="mono">{{ table_names.inquiries }}</td><td class="mono">PK: inquiry_id (S)</td></tr>
+                <tr><td>Notifications</td><td class="mono">{{ table_names.notifications }}</td><td class="mono">PK: notification_id (S)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Create/Edit Modal -->
+      <div class="modal-backdrop" id="productModal" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h3 id="productModalTitle">Add Furniture Piece</h3>
+            <button type="button" class="icon-btn" id="closeProductModal" aria-label="Close modal">&times;</button>
+          </div>
+          <form id="productForm">
+            <div class="modal-body">
+              <input type="hidden" id="prodId">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="prodName">Piece Name *</label>
+                  <input type="text" id="prodName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prodSku">SKU</label>
+                  <input type="text" id="prodSku" class="form-control" placeholder="FF-LIV-010">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prodSubtitle">Short Subtitle</label>
+                <input type="text" id="prodSubtitle" class="form-control" placeholder="Sculpted oak frame with linen cushion">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="prodCategory">Room Category</label>
+                  <select id="prodCategory" class="form-select">
+                    {% for cat in categories %}
+                      <option value="{{ cat }}">{{ cat }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prodStyle">Style</label>
+                  <select id="prodStyle" class="form-select">
+                    {% for s in styles %}
+                      <option value="{{ s }}">{{ s }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="prodMaterial">Primary Material</label>
+                  <select id="prodMaterial" class="form-select">
+                    {% for m in materials %}
+                      <option value="{{ m }}">{{ m }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prodImage">Studio Image Asset</label>
+                  <select id="prodImage" class="form-select">
+                    <option value="/static/images/sofa_boucle.jpg">Bouclé Sofa</option>
+                    <option value="/static/images/chair_walnut.jpg">Walnut Lounge Chair</option>
+                    <option value="/static/images/table_travertine.jpg">Travertine Coffee Table</option>
+                    <option value="/static/images/dining_oak.jpg">White Oak Dining Table</option>
+                    <option value="/static/images/dining_rattan.jpg">Cane &amp; Ash Dining Chair</option>
+                    <option value="/static/images/bed_linen.jpg">Linen Platform Bed</option>
+                    <option value="/static/images/nightstand_walnut.jpg">Fluted Walnut Nightstand</option>
+                    <option value="/static/images/desk_oak.jpg">Oak Writing Desk</option>
+                    <option value="/static/images/hero_living_room.jpg">Curated Living Room Set</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="prodPrice">Price (USD) *</label>
+                  <input type="number" id="prodPrice" class="form-control" min="1" step="1" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prodStock">Stock Units *</label>
+                  <input type="number" id="prodStock" class="form-control" min="0" step="1" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prodDescription">Description</label>
+                <textarea id="prodDescription" class="form-control"></textarea>
+              </div>
+              <div class="flex-gap">
+                <label class="checkbox-line"><input type="checkbox" id="prodFeatured"> Featured on Homepage</label>
+                <label class="checkbox-line"><input type="checkbox" id="prodBestseller"> Mark as Bestseller</label>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-ghost" id="cancelProductModal">Cancel</button>
+              <button type="submit" class="btn btn-accent">Save Piece</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.FFApp.initAdminPage({{ order_statuses | tojson }});
+  });
+</script>
+{% endblock %}

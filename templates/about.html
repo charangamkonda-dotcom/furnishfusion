@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{% if not_found %}Page Not Found{% else %}Craft &amp; Bespoke Consultation{% endif %} — FurnishFusion{% endblock %}
+
+{% block content %}
+{% if not_found %}
+<section class="section">
+  <div class="container">
+    <div class="empty-state" style="max-width: 580px; margin: 0 auto;">
+      <span class="eyebrow">Error 404</span>
+      <h1>That room could not be found.</h1>
+      <p>The page you requested may have moved. Head back to our curated collection to keep exploring.</p>
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Return Home</a>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs"><a href="{{ url_for('index') }}">Home</a> <span>/</span> <span>Craft &amp; Consultation</span></nav>
+    <h1>Craftsmanship, Materials &amp; Bespoke Design</h1>
+    <p>Every FurnishFusion silhouette begins with honest raw materials—European white oak, American walnut, Belgian flax linen, and quarried Italian stone.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container editorial-split">
+    <div class="editorial-image">
+      <img src="{{ url_for('static', filename='images/chair_walnut.jpg') }}" alt="Sculpted walnut and cognac saddle leather lounge chair">
+    </div>
+    <div class="editorial-copy">
+      <span class="eyebrow">Our Philosophy</span>
+      <h2>Designed for decades, not seasons.</h2>
+      <p>We partner directly with small-batch joineries in Aarhus, Portland, Antwerp, Kyoto, and Tivoli. Each frame is mortise-and-tenon joined from sustainably managed timber and finished in plant-based zero-VOC oils.</p>
+      <p>Under the hood, our marketplace runs on a modern AWS cloud architecture—Python &amp; Flask on Amazon EC2, persistent catalog and order storage on Amazon DynamoDB, instant lifecycle notifications through Amazon SNS, and least-privilege access via AWS IAM instance profiles.</p>
+      <div class="flex-gap mt-2">
+        <a href="{{ url_for('catalog') }}" class="btn btn-primary">Explore Collection</a>
+        <a href="{{ url_for('admin_page') }}" class="btn btn-ghost">Inspect AWS Architecture</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-linen" id="consultation">
+  <div class="container" style="max-width: 780px;">
+    <div style="text-align: center; margin-bottom: 2.25rem;">
+      <span class="eyebrow">Complimentary Studio Service</span>
+      <h2>Request a Bespoke Consultation</h2>
+      <p class="mt-1">Need custom desk dimensions, upholstery swatch kits, or whole-room pairing? Submit your brief and our curators will respond—plus an SNS alert notifies our design team instantly.</p>
+    </div>
+
+    <div class="card">
+      <form id="inquiryForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="inqName">Full Name *</label>
+            <input type="text" id="inqName" class="form-control" value="{{ current_user.name if current_user else '' }}" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inqEmail">Email Address *</label>
+            <input type="email" id="inqEmail" class="form-control" value="{{ current_user.email if current_user else '' }}" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="inqPhone">Phone (Optional)</label>
+            <input type="tel" id="inqPhone" class="form-control" placeholder="+1 (310) 555-0177">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inqRoom">Primary Space</label>
+            <select id="inqRoom" class="form-select">
+              {% for cat in categories %}
+                <option value="{{ cat }}">{{ cat }}</option>
+              {% endfor %}
+              <option value="Full Residence">Full Residence</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inqBudget">Estimated Budget</label>
+          <select id="inqBudget" class="form-select">
+            <option value="$2,000 – $5,000">$2,000 – $5,000</option>
+            <option value="$5,000 – $10,000" selected>$5,000 – $10,000</option>
+            <option value="$10,000 – $25,000">$10,000 – $25,000</option>
+            <option value="$25,000+">$25,000+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inqMessage">Project Brief *</label>
+          <textarea id="inqMessage" class="form-control" placeholder="Share room dimensions, light direction, preferred woods or fabrics, and target timeline..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-accent btn-lg btn-block">Submit Consultation Request</button>
+      </form>
+      <div class="alert alert-success mt-3" id="inquirySuccess" style="display: none;"></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.FFApp.initAboutPage();
+  });
+</script>
+{% endblock %}

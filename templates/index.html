@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+{% block title %}FurnishFusion — Curated Stylish Furniture Marketplace{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <img src="{{ url_for('static', filename='images/hero_living_room.jpg') }}" alt="Sunlit minimalist living room with cream bouclé sofa, walnut armchair, and Roman travertine coffee table" class="hero-media">
+  <div class="hero-scrim"></div>
+  <div class="container hero-layout">
+    <div class="hero-content">
+      <span class="eyebrow">Autumn / Winter Collection 2026</span>
+      <h1 class="hero-headline" data-no-word-split>
+        Architectural warmth for
+        <span class="word-rotator" aria-live="polite">
+          <span class="word-slot is-active">unhurried</span>
+          <span class="word-slot">timeless</span>
+          <span class="word-slot">serene</span>
+          <span class="word-slot">modern</span>
+        </span>
+        living.
+      </h1>
+      <p>Discover heirloom-grade sofas, solid European white oak dining pieces, and honed Roman travertine tables crafted by independent workshops worldwide.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('catalog') }}" class="btn btn-accent btn-lg">Shop the Collection</a>
+        <a href="{{ url_for('about_page') }}#consultation" class="btn btn-outline btn-lg">Book Design Consult</a>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-stat">
+          <strong data-countup="{{ total_products }}" data-decimals="0">0</strong>
+          <span>Curated Signature Pieces</span>
+        </div>
+        <div class="hero-stat">
+          <strong data-countup="100" data-suffix="%" data-decimals="0">0%</strong>
+          <span>FSC-Certified Hardwoods</span>
+        </div>
+        <div class="hero-stat">
+          <strong data-countup="4.9" data-suffix=" / 5" data-decimals="1">0.0 / 5</strong>
+          <span>Average Homeowner Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-floats" aria-label="Featured highlights">
+      <a href="{{ url_for('product_detail', product_id='ff-sofa-soraia') }}" class="hero-float-card float-a">
+        <img src="{{ url_for('static', filename='images/sofa_boucle.jpg') }}" alt="Soraia Curved Bouclé Sofa">
+        <div>
+          <span class="float-tag">Bestseller</span>
+          <strong>Soraia Bouclé Sofa</strong>
+          <span class="float-price">$2,480</span>
+        </div>
+      </a>
+      <a href="{{ url_for('product_detail', product_id='ff-table-verona') }}" class="hero-float-card float-b">
+        <img src="{{ url_for('static', filename='images/table_travertine.jpg') }}" alt="Verona Travertine Coffee Table">
+        <div>
+          <span class="float-tag">Limited · 2 Left</span>
+          <strong>Verona Travertine</strong>
+          <span class="float-price">$1,640</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="values-strip">
+  <div class="container values-grid">
+    <div class="value-item">
+      <span class="value-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+      </span>
+      <div>
+        <strong>White-Glove Dispatch</strong>
+        <span>In-room placement &amp; setup available</span>
+      </div>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      </span>
+      <div>
+        <strong>10-Year Joinery Guarantee</strong>
+        <span>Kiln-dried solid timber framing</span>
+      </div>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+      </span>
+      <div>
+        <strong>Real-Time Order Alerts</strong>
+        <span>Instant Amazon SNS status updates</span>
+      </div>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+      </span>
+      <div>
+        <strong>Bespoke Sizing Support</strong>
+        <span>Custom swatches &amp; curator pairing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Solid American Walnut</span><i>&bull;</i>
+    <span>Honed Roman Travertine</span><i>&bull;</i>
+    <span>Belgian Wool Bouclé</span><i>&bull;</i>
+    <span>FSC-Certified White Oak</span><i>&bull;</i>
+    <span>Hand-Woven Natural Cane</span><i>&bull;</i>
+    <span>Zero-VOC Hardwax Oils</span><i>&bull;</i>
+    <span>White-Glove Dispatch</span><i>&bull;</i>
+    <span>Solid American Walnut</span><i>&bull;</i>
+    <span>Honed Roman Travertine</span><i>&bull;</i>
+    <span>Belgian Wool Bouclé</span><i>&bull;</i>
+    <span>FSC-Certified White Oak</span><i>&bull;</i>
+    <span>Hand-Woven Natural Cane</span><i>&bull;</i>
+    <span>Zero-VOC Hardwax Oils</span><i>&bull;</i>
+    <span>White-Glove Dispatch</span><i>&bull;</i>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Explore Spaces</span>
+        <h2>Shop by Room</h2>
+        <p>Thoughtfully proportioned collections tailored to bring calm cohesion across every corner of your home.</p>
+      </div>
+      <a href="{{ url_for('catalog') }}" class="text-link">View All Pieces &rarr;</a>
+    </div>
+
+    <div class="rooms-grid">
+      <a href="{{ url_for('catalog', category='Living Room') }}" class="room-card">
+        <img src="{{ url_for('static', filename='images/sofa_boucle.jpg') }}" alt="Living Room Furniture">
+        <div class="room-card-overlay">
+          <h3>Living Room</h3>
+          <span>Sofas, Lounge Chairs &amp; Stone Tables</span>
+        </div>
+      </a>
+      <a href="{{ url_for('catalog', category='Dining') }}" class="room-card">
+        <img src="{{ url_for('static', filename='images/dining_oak.jpg') }}" alt="Dining Room Furniture">
+        <div class="room-card-overlay">
+          <h3>Dining</h3>
+          <span>Solid Oak Tables &amp; Cane Seating</span>
+        </div>
+      </a>
+      <a href="{{ url_for('catalog', category='Bedroom') }}" class="room-card">
+        <img src="{{ url_for('static', filename='images/bed_linen.jpg') }}" alt="Bedroom Furniture">
+        <div class="room-card-overlay">
+          <h3>Bedroom</h3>
+          <span>Linen Platform Beds &amp; Nightstands</span>
+        </div>
+      </a>
+      <a href="{{ url_for('catalog', category='Home Office') }}" class="room-card">
+        <img src="{{ url_for('static', filename='images/desk_oak.jpg') }}" alt="Home Office Furniture">
+        <div class="room-card-overlay">
+          <h3>Home Office</h3>
+          <span>Architectural Desks &amp; Studio Pieces</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-linen">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Curator's Edit</span>
+        <h2>Featured Pieces</h2>
+        <p>Signature silhouettes upholstered in Belgian wool bouclé, stone-washed flax linen, and full-grain saddle leather.</p>
+      </div>
+      <a href="{{ url_for('catalog') }}" class="text-link">Browse Full Catalog &rarr;</a>
+    </div>
+
+    <div class="products-grid">
+      {% for product in featured %}
+      <article class="product-card" data-product-id="{{ product.product_id }}">
+        <div class="product-media">
+          <a href="{{ url_for('product_detail', product_id=product.product_id) }}">
+            <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+          </a>
+          {% if product.stock <= 3 and product.stock > 0 %}
+            <span class="product-badge low-stock">Only {{ product.stock }} Left</span>
+          {% elif product.badge %}
+            <span class="product-badge">{{ product.badge }}</span>
+          {% endif %}
+          <button type="button" class="wish-btn" data-wishlist-toggle="{{ product.product_id }}" aria-label="Save {{ product.name }} to wishlist">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+        </div>
+        <div class="product-body">
+          <div class="product-meta-top">
+            <span>{{ product.category }}</span>
+            <span class="product-rating">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              {{ "%.1f"|format(product.rating) }}
+            </span>
+          </div>
+          <a href="{{ url_for('product_detail', product_id=product.product_id) }}" class="product-title">{{ product.name }}</a>
+          <p class="product-sub">{{ product.subtitle }}</p>
+          <div class="swatch-row" aria-label="Available finishes">
+            {% for finish in product.finishes %}
+              <span class="swatch-dot" style="background-color: {{ finish.hex }};" title="{{ finish.name }}"></span>
+            {% endfor %}
+          </div>
+          <div class="product-footer">
+            <div class="price-block">
+              <span class="price">${{ "{:,.0f}".format(product.price) }}</span>
+              {% if product.compare_at_price and product.compare_at_price > product.price %}
+                <span class="price-compare">${{ "{:,.0f}".format(product.compare_at_price) }}</span>
+              {% endif %}
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-quick-add="{{ product.product_id }}" data-finish="{{ product.finishes[0].name if product.finishes else 'Default' }}">
+              Add to Bag
+            </button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container editorial-split">
+    <div class="editorial-image">
+      <img src="{{ url_for('static', filename='images/table_travertine.jpg') }}" alt="Honed Roman travertine coffee table in natural studio light" loading="lazy">
+    </div>
+    <div class="editorial-copy">
+      <span class="eyebrow">Materials &amp; Provenance</span>
+      <h2>Honest materials, built to gather patina.</h2>
+      <p>Every piece on FurnishFusion is sourced directly from independent carpentry ateliers and family quarries—eliminating traditional showroom markups without compromising joinery or finish.</p>
+      <ul class="checklist">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Kiln-dried solid American walnut &amp; FSC-certified European white oak</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Zero-VOC matte hardwax oils and OEKO-TEX certified Belgian linens</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Complimentary fabric &amp; stone finish guidance via our design studio</span>
+        </li>
+      </ul>
+      <div class="flex-gap">
+        <a href="{{ url_for('about_page') }}" class="btn btn-primary">Our Craft Story</a>
+        <a href="{{ url_for('catalog', category='Curated Sets') }}" class="btn btn-ghost">Explore Curated Sets</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-linen">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">In Good Company</span>
+        <h2>Notes from our homeowners</h2>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>&ldquo;The Soraia bouclé sofa completely transformed the light in our loft. Soft, sculptural, and extraordinarily supportive.&rdquo;</blockquote>
+        <div class="testimonial-author">
+          <strong>Claire Bennett</strong>
+          <span>San Francisco, CA · Verified Owner</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>&ldquo;Zero wobble, silky walnut armrests, and real-time dispatch alerts straight through white-glove delivery day.&rdquo;</blockquote>
+        <div class="testimonial-author">
+          <strong>Priya Nair</strong>
+          <span>Austin, TX · Interior Architect</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>&ldquo;We paired the Nordic Oak Dining Table with six cane chairs—friends ask where they were commissioned at every dinner.&rdquo;</blockquote>
+        <div class="testimonial-author">
+          <strong>David Kim</strong>
+          <span>Seattle, WA · Verified Owner</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

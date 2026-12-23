@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Sign In / Join — FurnishFusion{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 980px;">
+    <div class="auth-shell">
+      <div class="auth-visual">
+        <img src="{{ url_for('static', filename='images/bed_linen.jpg') }}" alt="Minimalist Belgian linen bedroom interior">
+        <div class="auth-visual-scrim">
+          <span class="eyebrow" style="color: #f0ccb8;">FurnishFusion Member Access</span>
+          <h2>Curate your spaces with calm precision.</h2>
+          <p style="color: rgba(255,255,255,0.86); font-size: 0.94rem;">Track studio dispatches, sync wishlists across sessions, and receive real-time order notifications.</p>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <h1 style="font-size: 2.2rem; margin-bottom: 0.35rem;">Welcome</h1>
+        <p class="text-sm mb-3">Sign in to your account or create a new shopper profile.</p>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="loginPane">Sign In</button>
+          <button type="button" class="tab-btn" data-tab="registerPane">Create Account</button>
+        </div>
+
+        <div class="tab-pane active" id="loginPane">
+          <form id="loginForm">
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Email Address</label>
+              <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block mt-2">Sign In</button>
+          </form>
+
+          <div class="demo-creds">
+            <strong style="display:block; margin-bottom: 0.45rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted);">Quick Demo Accounts</strong>
+            <div class="demo-cred-row">
+              <span><strong>Customer:</strong> <span class="mono">claire.bennett@example.com</span></span>
+              <button type="button" class="btn btn-ghost btn-sm" data-fill-email="claire.bennett@example.com" data-fill-pass="Furnish@2026">Use</button>
+            </div>
+            <div class="demo-cred-row">
+              <span><strong>Curator Admin:</strong> <span class="mono">admin@furnishfusion.studio</span></span>
+              <button type="button" class="btn btn-ghost btn-sm" data-fill-email="admin@furnishfusion.studio" data-fill-pass="Admin@2026">Use</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="registerPane">
+          <form id="registerForm">
+            <div class="form-group">
+              <label class="form-label" for="regName">Full Name</label>
+              <input type="text" id="regName" class="form-control" placeholder="Alex Morgan" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regEmail">Email Address</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="alex@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Password (min 6 characters)</label>
+              <input type="password" id="regPassword" class="form-control" minlength="6" placeholder="Create a password" required>
+            </div>
+            <button type="submit" class="btn btn-accent btn-lg btn-block mt-2">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.FFApp.initAuthPage();
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Shopping Bag &amp; Checkout — FurnishFusion{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs"><a href="{{ url_for('index') }}">Home</a> <span>/</span> <span>Shopping Bag</span></nav>
+    <h1>Shopping Bag &amp; Checkout</h1>
+    <p>Every order is reserved directly from our partner workshops with instant SNS order confirmation alerts.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div id="orderConfirmation" class="card" style="display: none; max-width: 720px; margin: 0 auto; text-align: center; padding: 3rem 2rem;">
+      <span class="badge badge-sage mb-2">Order Confirmed · Notification Dispatched</span>
+      <h2 id="confirmOrderTitle">Thank you for your order</h2>
+      <p class="mt-2" id="confirmOrderDesc">Your curated furniture is now confirmed and reserved.</p>
+      <div class="alert alert-info mt-3" id="confirmSnsBox" style="text-align: left;"></div>
+      <div class="flex-gap mt-3" style="justify-content: center;">
+        <a href="{{ url_for('orders_page') }}" class="btn btn-primary">Track Order Status</a>
+        <a href="{{ url_for('catalog') }}" class="btn btn-ghost">Continue Exploring</a>
+      </div>
+    </div>
+
+    <div id="cartEmpty" class="empty-state" style="display: none;">
+      <h3>Your shopping bag is empty</h3>
+      <p>Explore our solid wood tables, curved bouclé sofas, and curated living room ensembles.</p>
+      <a href="{{ url_for('catalog') }}" class="btn btn-primary">Browse Collection</a>
+    </div>
+
+    <div class="cart-layout" id="cartWorkspace">
+      <div>
+        <div class="card mb-3">
+          <div class="flex-between mb-2">
+            <h3>Selected Pieces (<span id="cartItemCountLabel">0</span>)</h3>
+            <a href="{{ url_for('catalog') }}" class="text-link text-sm">+ Add More Pieces</a>
+          </div>
+          <div id="cartItemsList">
+            <p class="text-muted text-sm">Loading your bag...</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="mb-2">Shipping Details &amp; Delivery Tier</h3>
+          <form id="checkoutForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="shipName">Full Name *</label>
+                <input type="text" id="shipName" class="form-control" value="{{ current_user.name if current_user else '' }}" placeholder="Claire Bennett" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="shipEmail">Confirmation Email *</label>
+                <input type="email" id="shipEmail" class="form-control" value="{{ current_user.email if current_user else '' }}" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="shipPhone">Phone Number</label>
+                <input type="tel" id="shipPhone" class="form-control" placeholder="+1 (415) 555-0194">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="shipCountry">Country</label>
+                <input type="text" id="shipCountry" class="form-control" value="United States">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="shipLine1">Street Address *</label>
+              <input type="text" id="shipLine1" class="form-control" placeholder="418 Pacific Heights Blvd, Apt 3" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="shipCity">City *</label>
+                <input type="text" id="shipCity" class="form-control" placeholder="San Francisco" required>
+              </div>
+              <div class="form-row" style="gap: 0.75rem;">
+                <div class="form-group">
+                  <label class="form-label" for="shipState">State *</label>
+                  <input type="text" id="shipState" class="form-control" placeholder="CA" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="shipPostal">Postal Code *</label>
+                  <input type="text" id="shipPostal" class="form-control" placeholder="94115" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group mt-2">
+              <label class="form-label">Select Delivery Service</label>
+              <div id="deliveryTierList">
+                {% for tier in delivery_tiers %}
+                  <label class="tier-option {% if loop.first %}selected{% endif %}" data-tier-id="{{ tier.id }}" data-cost="{{ tier.cost }}" data-free-threshold="{{ tier.free_threshold if tier.free_threshold is not none else '' }}">
+                    <div class="flex-gap" style="align-items: flex-start;">
+                      <input type="radio" name="delivery_tier" value="{{ tier.id }}" {% if loop.first %}checked{% endif %}>
+                      <div>
+                        <strong>{{ tier.label }}</strong>
+                        <div class="text-xs text-muted">{{ tier.eta }} · {{ tier.description }}</div>
+                      </div>
+                    </div>
+                    <strong class="tier-price-label text-sm">{% if tier.cost == 0 %}Free{% else %}${{ "{:,.0f}".format(tier.cost) }}{% endif %}</strong>
+                  </label>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="shipNotes">Delivery Notes (Optional)</label>
+              <textarea id="shipNotes" class="form-control" style="min-height: 75px;" placeholder="Gate code, elevator hours, or room placement notes..."></textarea>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="card" style="position: sticky; top: calc(var(--nav-height) + 1.25rem);">
+        <h3 class="mb-2">Order Summary</h3>
+
+        <div class="form-group">
+          <label class="form-label" for="promoInput">Promo Code</label>
+          <div class="flex-gap" style="flex-wrap: nowrap;">
+            <input type="text" id="promoInput" class="form-control" placeholder="WELCOME10 / FURNISH15">
+            <button type="button" id="applyPromoBtn" class="btn btn-ghost btn-sm" style="height: 44px;">Apply</button>
+          </div>
+          <div class="text-xs text-muted mt-1" id="promoMessage">Available: <strong>WELCOME10</strong> (10% off $500+), <strong>FURNISH15</strong> (15% off $1,800+), <strong>STUDIO20</strong> (20% off $4,000+)</div>
+        </div>
+
+        <div class="mt-2">
+          <div class="summary-row"><span>Subtotal</span><strong id="sumSubtotal">$0.00</strong></div>
+          <div class="summary-row" id="sumDiscountRow" style="display: none; color: var(--sage);"><span>Promo Discount (<span id="sumPromoCode"></span>)</span><strong id="sumDiscount">-$0.00</strong></div>
+          <div class="summary-row"><span>Delivery</span><strong id="sumShipping">Free</strong></div>
+          <div class="summary-row"><span>Estimated Tax (8%)</span><strong id="sumTax">$0.00</strong></div>
+          <div class="summary-row total"><span>Total</span><strong id="sumTotal">$0.00</strong></div>
+        </div>
+
+        <button type="submit" form="checkoutForm" class="btn btn-accent btn-lg btn-block mt-3" id="placeOrderBtn">
+          Place Order &amp; Notify
+        </button>
+        <p class="text-xs text-muted mt-2" style="text-align: center;">
+          Simulated demo checkout · No payment card charged · Persists in {{ "DynamoDB" if app_mode == "aws" else "instance/demo_data.json" }}.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.FFApp.initCartPage();
+  });
+</script>
+{% endblock %}

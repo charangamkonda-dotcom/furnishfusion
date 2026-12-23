@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Orders &amp; Wishlist — FurnishFusion{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs"><a href="{{ url_for('index') }}">Home</a> <span>/</span> <span>Orders &amp; Wishlist</span></nav>
+    <h1>Your Orders &amp; Saved Pieces</h1>
+    <p>Follow fulfillment milestones, cancel pending orders, and revisit pieces saved to your personal wishlist.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="ordersTab">Order History</button>
+      <button type="button" class="tab-btn" data-tab="wishlistTab">Saved Wishlist</button>
+    </div>
+
+    <div class="tab-pane active" id="ordersTab">
+      {% if not current_user %}
+        <div class="alert alert-info flex-between">
+          <span>Showing orders placed in this browser session. <a href="{{ url_for('auth_page') }}" style="text-decoration: underline; font-weight: 600;">Sign in</a> (e.g., <span class="mono">claire.bennett@example.com</span>) to view seeded historical orders too.</span>
+          <a href="{{ url_for('auth_page') }}" class="btn btn-primary btn-sm">Sign In</a>
+        </div>
+      {% endif %}
+      <div id="ordersList">
+        <p class="text-muted">Loading your orders...</p>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="wishlistTab">
+      <div class="products-grid" id="wishlistGrid"></div>
+      <div class="empty-state" id="wishlistEmpty" style="display: none;">
+        <h3>No saved pieces yet</h3>
+        <p>Tap the heart icon on any sofa, chair, or table while browsing to curate your personal wishlist.</p>
+        <a href="{{ url_for('catalog') }}" class="btn btn-primary">Explore Collection</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.FFApp.initOrdersPage();
+  });
+</script>
+{% endblock %}

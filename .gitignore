@@ -1,0 +1,19 @@
+# Python virtual environment & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & local secrets
+.env
+.env.local
+
+# Local demo runtime state (keep template or ignore runtime edits)
+instance/demo_data.json
+instance/*.tmp
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

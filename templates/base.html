@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}FurnishFusion — Stylish Furniture Marketplace{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Curated Scandinavian-modern and artisanal furniture marketplace powered by Flask, Amazon DynamoDB, SNS, EC2, and IAM.{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231f1b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f9f7f3'%3EF%3C/text%3E%3Ccircle cx='49' cy='46' r='5' fill='%23b55d3c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-mode="{{ app_mode }}" data-user-role="{{ current_user.role if current_user else '' }}" data-user-id="{{ current_user.user_id if current_user else '' }}">
+  <div class="announcement-bar">
+    Complimentary curbside delivery on all orders &nbsp;·&nbsp; Use <strong>WELCOME10</strong> for 10% off orders over $500 <a href="{{ url_for('catalog') }}">Explore Collection</a>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="brand" aria-label="FurnishFusion Home">
+        <span class="brand-mark">FurnishFusion<span class="brand-dot"></span></span>
+        <span class="brand-tag">Curated Living</span>
+      </a>
+
+      <nav class="nav-links" id="mainNav" aria-label="Primary Navigation">
+        <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Home</a>
+        <a href="{{ url_for('catalog') }}" class="nav-link {% if request.endpoint in ['catalog', 'product_detail'] %}active{% endif %}">Collection</a>
+        <a href="{{ url_for('orders_page') }}" class="nav-link {% if request.endpoint == 'orders_page' %}active{% endif %}">Orders</a>
+        <a href="{{ url_for('about_page') }}" class="nav-link {% if request.endpoint == 'about_page' %}active{% endif %}">Craft &amp; Consult</a>
+        <a href="{{ url_for('admin_page') }}" class="nav-link {% if request.endpoint == 'admin_page' %}active{% endif %}">Studio Console</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="mode-pill {% if app_mode == 'aws' %}aws{% endif %}" title="Backend Storage Mode">
+          {% if app_mode == 'aws' %}AWS DynamoDB{% else %}Local Demo Mode{% endif %}
+        </span>
+
+        <a href="{{ url_for('orders_page') }}#wishlist" class="icon-btn" aria-label="Saved Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count {% if wishlist_count == 0 %}hidden{% endif %}" id="navWishlistCount">{{ wishlist_count }}</span>
+        </a>
+
+        <a href="{{ url_for('cart_page') }}" class="icon-btn" aria-label="Shopping Bag" title="Shopping Bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge-count {% if cart_count == 0 %}hidden{% endif %}" id="navCartCount">{{ cart_count }}</span>
+        </a>
+
+        {% if current_user %}
+          <button type="button" class="icon-btn" id="navLogoutBtn" title="Sign out ({{ current_user.name }})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="text-sm">{{ current_user.name.split()[0] }}</span>
+          </button>
+        {% else %}
+          <a href="{{ url_for('auth_page') }}" class="icon-btn" id="navSignInLink" aria-label="Sign in">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="text-sm">Sign In</span>
+          </a>
+        {% endif %}
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <section class="newsletter-band">
+    <div class="container newsletter-inner">
+      <div>
+        <span class="eyebrow" style="color:#e8b9a1;">The FurnishFusion Journal</span>
+        <h2>Seasonal edits &amp; private studio drops</h2>
+        <p>Subscribe for maker stories, material swatch guides, and 10% off your first order over $500.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input type="email" id="newsletterEmail" placeholder="you@example.com" required>
+        <button type="submit" class="btn btn-accent">Join Journal</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="brand-mark">FurnishFusion<span class="brand-dot"></span></span>
+          <p class="mt-2 text-sm" style="max-width: 310px;">
+            A curated stylish furniture marketplace uniting FSC-certified hardwood joinery, Italian travertine, and timeless Scandinavian silhouettes.
+          </p>
+          <p class="mt-2 text-xs text-muted">
+            Architecture: Flask · Boto3 · DynamoDB · SNS · EC2 · IAM
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop by Room</h4>
+          <ul class="footer-links">
+            {% for cat in categories %}
+              <li><a href="{{ url_for('catalog', category=cat) }}">{{ cat }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Client Care</h4>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('orders_page') }}">Track Your Order</a></li>
+            <li><a href="{{ url_for('orders_page') }}#wishlist">Saved Wishlist</a></li>
+            <li><a href="{{ url_for('about_page') }}#consultation">Bespoke Consultation</a></li>
+            <li><a href="{{ url_for('cart_page') }}">Shopping Bag</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Marketplace Studio</h4>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('admin_page') }}">Studio Operations Console</a></li>
+            <li><a href="{{ url_for('about_page') }}">Materials &amp; Craft</a></li>
+            <li><a href="{{ url_for('auth_page') }}">Account &amp; Demo Access</a></li>
+            <li><span class="text-xs">Region: {{ aws_region }} · Mode: {{ app_mode | upper }}</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 FurnishFusion Stylish Furniture Marketplace. All rights reserved.</span>
+        <span>Built with Python, Flask &amp; AWS Cloud Architecture (Least-Privilege IAM)</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
