@@ -50,9 +50,21 @@ logging.basicConfig(
 logger = logging.getLogger("furnishfusion")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
+if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+    INSTANCE_DIR = os.path.join(tempfile.gettempdir(), "furnishfusion_instance")
+else:
+    INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
+
+try:
+    os.makedirs(INSTANCE_DIR, exist_ok=True)
+except OSError:
+    INSTANCE_DIR = os.path.join(tempfile.gettempdir(), "furnishfusion_instance")
+    try:
+        os.makedirs(INSTANCE_DIR, exist_ok=True)
+    except OSError as exc:
+        logger.warning("No writable instance dir available (%s); demo store will use memory.", exc)
+
 DEMO_DATA_PATH = os.path.join(INSTANCE_DIR, "demo_data.json")
-os.makedirs(INSTANCE_DIR, exist_ok=True)
 
 app = Flask(
     __name__,
@@ -970,6 +982,7 @@ class LocalDemoRepository:
     def __init__(self, path: str = DEMO_DATA_PATH) -> None:
         self.path = path
         self._lock = threading.RLock()
+        self._memory: dict[str, Any] | None = None
         self._ensure_initialized()
 
     def _ensure_initialized(self) -> None:
@@ -987,19 +1000,34 @@ class LocalDemoRepository:
                     self._write(build_seed_data())
 
     def _read(self) -> dict[str, Any]:
-        with open(self.path, "r", encoding="utf-8") as fh:
-            return json.load(fh)
+        if self._memory is not None and not os.path.exists(self.path):
+            return self._memory
+        try:
+            with open(self.path, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+                self._memory = data
+                return data
+        except (json.JSONDecodeError, OSError):
+            if self._memory is None:
+                self._memory = build_seed_data()
+            return self._memory
 
     def _write(self, data: dict[str, Any]) -> None:
-        os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        fd, tmp_path = tempfile.mkstemp(dir=os.path.dirname(self.path), suffix=".tmp")
+        self._memory = data
         try:
-            with os.fdopen(fd, "w", encoding="utf-8") as fh:
-                json.dump(data, fh, indent=2, ensure_ascii=False)
-            os.replace(tmp_path, self.path)
-        finally:
-            if os.path.exists(tmp_path):
-                os.remove(tmp_path)
+            parent = os.path.dirname(self.path)
+            if parent:
+                os.makedirs(parent, exist_ok=True)
+            fd, tmp_path = tempfile.mkstemp(dir=parent or None, suffix=".tmp")
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    json.dump(data, fh, indent=2, ensure_ascii=False)
+                os.replace(tmp_path, self.path)
+            finally:
+                if os.path.exists(tmp_path):
+                    os.remove(tmp_path)
+        except OSError as exc:
+            logger.warning("Falling back to in-memory demo store (cannot write %s): %s", self.path, exc)
 
     # Products
     def list_products(self) -> list[dict[str, Any]]:
@@ -1521,7 +1549,7 @@ def initialize_backends() -> tuple[Any, SNSNotificationService, str]:
     except (NoCredentialsError, ClientError, BotoCoreError) as exc:
         repo = LocalDemoRepository()
         mode_reason = (
-            "Local Demo Mode active (persistent JSON at instance/demo_data.json). "
+            f"Local Demo Mode active (persistent JSON at {DEMO_DATA_PATH}). "
             f"AWS resources not detected ({type(exc).__name__})."
         )
         logger.info(mode_reason)
@@ -1654,6 +1682,11 @@ def handle_not_found(exc):
 # ---------------------------------------------------------------------------
 # Frontend Page Routes
 # ---------------------------------------------------------------------------
+
+
+@app.route("/favicon.ico")
+def favicon():
+    return "", 204
 
 
 @app.route("/")
