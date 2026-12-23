@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FurnishFusion — Stylish Furniture Marketplace</title>
+  <meta name="description" content="Curated Scandinavian-modern and artisanal furniture marketplace — live interactive mobile preview.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231f1b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f9f7f3'%3EF%3C/text%3E%3Ccircle cx='49' cy='46' r='5' fill='%23b55d3c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/style.css">
+  <style>
+    .spa-view { display: none; }
+    .spa-view.is-active { display: block; animation: pageFadeIn 0.45s var(--ease-editorial) both; }
+  </style>
+</head>
+<body data-mode="local">
+  <div class="announcement-bar">
+    Complimentary curbside delivery on all orders &nbsp;·&nbsp; Use <strong>WELCOME10</strong> for 10% off orders over $500
+    <a href="#catalog">Explore Collection</a>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="FurnishFusion Home">
+        <span class="brand-mark">FurnishFusion<span class="brand-dot"></span></span>
+        <span class="brand-tag">Curated Living</span>
+      </a>
+
+      <nav class="nav-links" id="mainNav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-route="home">Home</a>
+        <a href="#catalog" class="nav-link" data-route="catalog">Collection</a>
+        <a href="#orders" class="nav-link" data-route="orders">Orders</a>
+        <a href="#about" class="nav-link" data-route="about">Craft &amp; Consult</a>
+        <a href="#admin" class="nav-link" data-route="admin">Studio Console</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="mode-pill" title="Interactive browser demo backed by localStorage">Live Demo Preview</span>
+
+        <a href="#orders?tab=wishlist" class="icon-btn" aria-label="Saved Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count hidden" id="navWishlistCount">0</span>
+        </a>
+
+        <a href="#cart" class="icon-btn" aria-label="Shopping Bag" title="Shopping Bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge-count hidden" id="navCartCount">0</span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- HOME VIEW -->
+    <div class="spa-view is-active" id="view-home">
+      <section class="hero">
+        <img src="./static/images/hero_living_room.jpg" alt="Sunlit minimalist living room with cream bouclé sofa, walnut armchair, and Roman travertine coffee table" class="hero-media">
+        <div class="hero-scrim"></div>
+        <div class="container hero-layout">
+          <div class="hero-content">
+            <span class="eyebrow">Autumn / Winter Collection 2026</span>
+            <h1 class="hero-headline" data-no-word-split>
+              Architectural warmth for
+              <span class="word-rotator" aria-live="polite">
+                <span class="word-slot is-active">unhurried</span>
+                <span class="word-slot">timeless</span>
+                <span class="word-slot">serene</span>
+                <span class="word-slot">modern</span>
+              </span>
+              living.
+            </h1>
+            <p>Discover heirloom-grade sofas, solid European white oak dining pieces, and honed Roman travertine tables crafted by independent workshops worldwide.</p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn btn-accent btn-lg">Shop the Collection</a>
+              <a href="#about" class="btn btn-outline btn-lg">Book Design Consult</a>
+            </div>
+            <div class="hero-meta">
+              <div class="hero-stat">
+                <strong data-countup="9" data-decimals="0">0</strong>
+                <span>Curated Signature Pieces</span>
+              </div>
+              <div class="hero-stat">
+                <strong data-countup="100" data-suffix="%" data-decimals="0">0%</strong>
+                <span>FSC-Certified Hardwoods</span>
+              </div>
+              <div class="hero-stat">
+                <strong data-countup="4.9" data-suffix=" / 5" data-decimals="1">0.0 / 5</strong>
+                <span>Average Homeowner Rating</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-floats" aria-label="Featured highlights">
+            <a href="#product/ff-sofa-soraia" class="hero-float-card float-a">
+              <img src="./static/images/sofa_boucle.jpg" alt="Soraia Curved Bouclé Sofa">
+              <div>
+                <span class="float-tag">Bestseller</span>
+                <strong>Soraia Bouclé Sofa</strong>
+                <span class="float-price">$2,480</span>
+              </div>
+            </a>
+            <a href="#product/ff-table-verona" class="hero-float-card float-b">
+              <img src="./static/images/table_travertine.jpg" alt="Verona Travertine Coffee Table">
+              <div>
+                <span class="float-tag">Limited · 2 Left</span>
+                <strong>Verona Travertine</strong>
+                <span class="float-price">$1,640</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="values-strip">
+        <div class="container values-grid">
+          <div class="value-item">
+            <span class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></span>
+            <div><strong>White-Glove Dispatch</strong><span>In-room placement &amp; setup available</span></div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+            <div><strong>10-Year Joinery Guarantee</strong><span>Kiln-dried solid timber framing</span></div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span>
+            <div><strong>Real-Time Order Alerts</strong><span>Instant Amazon SNS status updates</span></div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg></span>
+            <div><strong>Bespoke Sizing Support</strong><span>Custom swatches &amp; curator pairing</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Solid American Walnut</span><i>&bull;</i>
+          <span>Honed Roman Travertine</span><i>&bull;</i>
+          <span>Belgian Wool Bouclé</span><i>&bull;</i>
+          <span>FSC-Certified White Oak</span><i>&bull;</i>
+          <span>Hand-Woven Natural Cane</span><i>&bull;</i>
+          <span>Zero-VOC Hardwax Oils</span><i>&bull;</i>
+          <span>White-Glove Dispatch</span><i>&bull;</i>
+          <span>Solid American Walnut</span><i>&bull;</i>
+          <span>Honed Roman Travertine</span><i>&bull;</i>
+          <span>Belgian Wool Bouclé</span><i>&bull;</i>
+          <span>FSC-Certified White Oak</span><i>&bull;</i>
+          <span>Hand-Woven Natural Cane</span><i>&bull;</i>
+          <span>Zero-VOC Hardwax Oils</span><i>&bull;</i>
+          <span>White-Glove Dispatch</span><i>&bull;</i>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Explore Spaces</span>
+              <h2>Shop by Room</h2>
+              <p>Thoughtfully proportioned collections tailored to bring calm cohesion across every corner of your home.</p>
+            </div>
+            <a href="#catalog" class="text-link">View All Pieces &rarr;</a>
+          </div>
+          <div class="rooms-grid">
+            <a href="#catalog?category=Living%20Room" class="room-card">
+              <img src="./static/images/sofa_boucle.jpg" alt="Living Room Furniture">
+              <div class="room-card-overlay"><h3>Living Room</h3><span>Sofas, Lounge Chairs &amp; Stone Tables</span></div>
+            </a>
+            <a href="#catalog?category=Dining" class="room-card">
+              <img src="./static/images/dining_oak.jpg" alt="Dining Room Furniture">
+              <div class="room-card-overlay"><h3>Dining</h3><span>Solid Oak Tables &amp; Cane Seating</span></div>
+            </a>
+            <a href="#catalog?category=Bedroom" class="room-card">
+              <img src="./static/images/bed_linen.jpg" alt="Bedroom Furniture">
+              <div class="room-card-overlay"><h3>Bedroom</h3><span>Linen Platform Beds &amp; Nightstands</span></div>
+            </a>
+            <a href="#catalog?category=Home%20Office" class="room-card">
+              <img src="./static/images/desk_oak.jpg" alt="Home Office Furniture">
+              <div class="room-card-overlay"><h3>Home Office</h3><span>Architectural Desks &amp; Studio Pieces</span></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-linen">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Curator's Edit</span>
+              <h2>Featured Pieces</h2>
+              <p>Signature silhouettes upholstered in Belgian wool bouclé, stone-washed flax linen, and full-grain saddle leather.</p>
+            </div>
+            <a href="#catalog" class="text-link">Browse Full Catalog &rarr;</a>
+          </div>
+          <div class="products-grid" id="homeFeaturedGrid"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container editorial-split">
+          <div class="editorial-image">
+            <img src="./static/images/table_travertine.jpg" alt="Honed Roman travertine coffee table in natural studio light" loading="lazy">
+          </div>
+          <div class="editorial-copy">
+            <span class="eyebrow">Materials &amp; Provenance</span>
+            <h2>Honest materials, built to gather patina.</h2>
+            <p>Every piece on FurnishFusion is sourced directly from independent carpentry ateliers and family quarries—eliminating traditional showroom markups without compromising joinery or finish.</p>
+            <ul class="checklist">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Kiln-dried solid American walnut &amp; FSC-certified European white oak</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Zero-VOC matte hardwax oils and OEKO-TEX certified Belgian linens</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Complimentary fabric &amp; stone finish guidance via our design studio</span></li>
+            </ul>
+            <div class="flex-gap">
+              <a href="#about" class="btn btn-primary">Our Craft Story</a>
+              <a href="#catalog?category=Curated%20Sets" class="btn btn-ghost">Explore Curated Sets</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-linen">
+        <div class="container">
+          <div class="section-header">
+            <div><span class="eyebrow">In Good Company</span><h2>Notes from our homeowners</h2></div>
+          </div>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote>&ldquo;The Soraia bouclé sofa completely transformed the light in our loft. Soft, sculptural, and extraordinarily supportive.&rdquo;</blockquote>
+              <div class="testimonial-author"><strong>Claire Bennett</strong><span>San Francisco, CA · Verified Owner</span></div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote>&ldquo;Zero wobble, silky walnut armrests, and real-time dispatch alerts straight through white-glove delivery day.&rdquo;</blockquote>
+              <div class="testimonial-author"><strong>Priya Nair</strong><span>Austin, TX · Interior Architect</span></div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote>&ldquo;We paired the Nordic Oak Dining Table with six cane chairs—friends ask where they were commissioned at every dinner.&rdquo;</blockquote>
+              <div class="testimonial-author"><strong>David Kim</strong><span>Seattle, WA · Verified Owner</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CATALOG VIEW -->
+    <div class="spa-view" id="view-catalog">
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumbs"><a href="#home">Home</a> <span>/</span> <span>Collection</span></nav>
+          <h1 data-no-word-split>The Marketplace Collection</h1>
+          <p>Filter by room, architectural style, natural material, or price range to compose your ideal space.</p>
+        </div>
+      </section>
+      <section class="section-tight">
+        <div class="container">
+          <div class="filter-pills" id="categoryPills"></div>
+          <div class="catalog-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="search" id="catalogSearch" placeholder="Search sofas, walnut, travertine, dining...">
+            </div>
+            <div class="flex-gap">
+              <span class="text-sm text-muted" id="catalogCount"></span>
+              <select id="catalogSort" class="form-select" style="width:auto;min-width:180px;">
+                <option value="featured">Sort: Featured</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+              </select>
+            </div>
+          </div>
+          <div class="catalog-layout">
+            <aside class="filter-panel">
+              <div class="filter-group">
+                <label class="group-title" for="filterStyle">Design Style</label>
+                <select id="filterStyle" class="form-select"></select>
+              </div>
+              <div class="filter-group">
+                <label class="group-title" for="filterMaterial">Primary Material</label>
+                <select id="filterMaterial" class="form-select"></select>
+              </div>
+              <div class="filter-group">
+                <label class="group-title" for="filterMaxPrice">Max Price: <strong id="maxPriceLabel">$6,000</strong></label>
+                <input type="range" id="filterMaxPrice" min="400" max="6000" step="100" value="6000" style="width:100%;accent-color:var(--accent);">
+              </div>
+              <div class="filter-group">
+                <label class="checkbox-line"><input type="checkbox" id="filterInStock"><span>In stock &amp; ready to ship</span></label>
+              </div>
+              <button type="button" id="resetFiltersBtn" class="btn btn-ghost btn-sm btn-block">Reset All Filters</button>
+            </aside>
+            <div>
+              <div class="products-grid" id="catalogGrid"></div>
+              <div class="empty-state mt-2" id="catalogEmpty" style="display:none;">
+                <h3>No matching pieces found</h3>
+                <p>Try clearing a filter or broadening your search keyword.</p>
+                <button type="button" class="btn btn-primary" onclick="document.getElementById('resetFiltersBtn').click()">View All Furniture</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PRODUCT DETAIL VIEW -->
+    <div class="spa-view" id="view-product">
+      <section class="section-tight">
+        <div class="container" id="productDetailContent"></div>
+      </section>
+    </div>
+
+    <!-- CART & CHECKOUT VIEW -->
+    <div class="spa-view" id="view-cart">
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumbs"><a href="#home">Home</a> <span>/</span> <span>Shopping Bag</span></nav>
+          <h1 data-no-word-split>Shopping Bag &amp; Checkout</h1>
+          <p>Demo checkout backed by browser localStorage with simulated SNS order notifications.</p>
+        </div>
+      </section>
+      <section class="section-tight">
+        <div class="container" id="cartRoot"></div>
+      </section>
+    </div>
+
+    <!-- ORDERS & WISHLIST VIEW -->
+    <div class="spa-view" id="view-orders">
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumbs"><a href="#home">Home</a> <span>/</span> <span>Orders &amp; Wishlist</span></nav>
+          <h1 data-no-word-split>Your Orders &amp; Saved Pieces</h1>
+          <p>Track fulfillment timelines, cancel pending orders, and revisit saved pieces.</p>
+        </div>
+      </section>
+      <section class="section-tight">
+        <div class="container">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-spa-tab="ordersTab">Order History</button>
+            <button type="button" class="tab-btn" data-spa-tab="wishlistTab">Saved Wishlist</button>
+          </div>
+          <div class="tab-pane active" id="ordersTab"></div>
+          <div class="tab-pane" id="wishlistTab"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABOUT & CONSULT VIEW -->
+    <div class="spa-view" id="view-about">
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumbs"><a href="#home">Home</a> <span>/</span> <span>Craft &amp; Consultation</span></nav>
+          <h1 data-no-word-split>Craftsmanship, Materials &amp; Bespoke Design</h1>
+          <p>Every FurnishFusion silhouette begins with honest raw materials—European white oak, American walnut, Belgian flax linen, and quarried Italian stone.</p>
+        </div>
+      </section>
+      <section class="section-tight">
+        <div class="container" style="max-width:760px;">
+          <div class="card">
+            <h2 class="mb-1">Request a Bespoke Consultation</h2>
+            <p class="text-sm text-muted mb-3">Submit a room brief or swatch request—triggers a simulated Amazon SNS alert visible inside the Studio Console.</p>
+            <form id="demoInquiryForm">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="inqName" required></div>
+                <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-control" id="inqEmail" required></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Space</label><select class="form-select" id="inqRoom"><option>Living Room</option><option>Dining</option><option>Bedroom</option><option>Home Office</option><option>Full Residence</option></select></div>
+                <div class="form-group"><label class="form-label">Budget</label><select class="form-select" id="inqBudget"><option>$2,000 – $5,000</option><option selected>$5,000 – $10,000</option><option>$10,000 – $25,000</option><option>$25,000+</option></select></div>
+              </div>
+              <div class="form-group"><label class="form-label">Project Brief *</label><textarea class="form-control" id="inqMessage" required placeholder="Share room dimensions, light, and preferred woods or fabrics..."></textarea></div>
+              <button type="submit" class="btn btn-accent btn-lg btn-block">Submit Consultation Request</button>
+            </form>
+            <div class="alert alert-success mt-3" id="inquirySuccess" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STUDIO CONSOLE VIEW -->
+    <div class="spa-view" id="view-admin">
+      <section class="page-hero">
+        <div class="container flex-between">
+          <div>
+            <nav class="breadcrumbs"><a href="#home">Home</a> <span>/</span> <span>Studio Console</span></nav>
+            <h1 data-no-word-split>Studio Operations Console</h1>
+            <p>Interactive inventory CRUD, order dispatch updates, inquiries, and simulated Amazon SNS event log.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn">Reset Demo Data</button>
+        </div>
+      </section>
+      <section class="section-tight">
+        <div class="container" id="adminRoot"></div>
+      </section>
+    </div>
+  </main>
+
+  <section class="newsletter-band">
+    <div class="container newsletter-inner">
+      <div>
+        <span class="eyebrow" style="color:#e8b9a1;">The FurnishFusion Journal</span>
+        <h2>Seasonal edits &amp; private studio drops</h2>
+        <p>Subscribe for maker stories, material swatch guides, and 10% off your first order over $500.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="you@example.com" required>
+        <button type="submit" class="btn btn-accent">Join Journal</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="brand-mark">FurnishFusion<span class="brand-dot"></span></span>
+          <p class="mt-2 text-sm" style="max-width:310px;">Live interactive mobile preview hosted on GitHub Pages. Full Python/Flask + Boto3 DynamoDB/SNS/EC2 backend lives on the <code>main</code> branch.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop by Room</h4>
+          <ul class="footer-links">
+            <li><a href="#catalog?category=Living%20Room">Living Room</a></li>
+            <li><a href="#catalog?category=Dining">Dining</a></li>
+            <li><a href="#catalog?category=Bedroom">Bedroom</a></li>
+            <li><a href="#catalog?category=Home%20Office">Home Office</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Client Care</h4>
+          <ul class="footer-links">
+            <li><a href="#orders">Track Your Order</a></li>
+            <li><a href="#orders?tab=wishlist">Saved Wishlist</a></li>
+            <li><a href="#about">Bespoke Consultation</a></li>
+            <li><a href="#cart">Shopping Bag</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Source Code</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/charangamkonda-dotcom/furnishfusion" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="#admin">Studio Console Demo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 FurnishFusion Stylish Furniture Marketplace.</span>
+        <span>Flask · Boto3 · DynamoDB · SNS · EC2 · IAM</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="./static/js/demo-app.js"></script>
+</body>
+</html>

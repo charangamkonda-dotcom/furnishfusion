@@ -1,0 +1,782 @@
+{
+  "meta": {
+    "seeded_at": "2026-12-23T09:55:06+00:00",
+    "version": "1.0.0"
+  },
+  "products": [
+    {
+      "product_id": "ff-sofa-soraia",
+      "sku": "FF-LIV-001",
+      "name": "Soraia Curved Bouclé Sofa",
+      "subtitle": "Three-seater lounge sofa on tapered American walnut legs",
+      "category": "Living Room",
+      "style": "Organic Modern",
+      "primary_material": "Bouclé",
+      "price": 2480.0,
+      "compare_at_price": 2850.0,
+      "stock": 8,
+      "featured": true,
+      "bestseller": true,
+      "badge": "Bestseller",
+      "image": "/static/images/sofa_boucle.jpg",
+      "maker": "Atelier Nord, Copenhagen",
+      "lead_time": "In stock — ships in 3–5 days",
+      "dimensions": {
+        "width_in": 92,
+        "depth_in": 38,
+        "height_in": 31,
+        "seat_height_in": 17
+      },
+      "weight_lbs": 148,
+      "materials": [
+        "Heavyweight Belgian wool-blend bouclé (80,000 Martindale rubs)",
+        "Kiln-dried FSC-certified solid beechwood internal frame",
+        "Sustainably harvested solid American walnut tapered legs",
+        "CertiPUR-US high-resilience feather-wrapped foam cushions"
+      ],
+      "care": "Vacuum gently with a soft brush attachment weekly. Blot spills immediately with a clean dry linen cloth.",
+      "finishes": [
+        {
+          "name": "Warm Ivory",
+          "hex": "#F1ECE2"
+        },
+        {
+          "name": "Oatmeal Stone",
+          "hex": "#D8CEBE"
+        },
+        {
+          "name": "Muted Terracotta",
+          "hex": "#B56A4E"
+        }
+      ],
+      "description": "Sculpted to anchor calm living spaces, the Soraia sofa pairs a gently enveloping curved silhouette with plush architectural cushions. Hand-upholstered in tactile ivory bouclé and lifted on slender oiled walnut legs, it brings quiet warmth and enduring comfort to everyday lounging.",
+      "rating": 4.9,
+      "review_count": 2,
+      "created_at": "2026-10-12T09:00:00+00:00"
+    },
+    {
+      "product_id": "ff-chair-kova",
+      "sku": "FF-LIV-002",
+      "name": "Kova Walnut Lounge Chair",
+      "subtitle": "Sculpted solid walnut frame with aniline saddle leather cushions",
+      "category": "Living Room",
+      "style": "Mid-Century",
+      "primary_material": "Solid Walnut",
+      "price": 1290.0,
+      "compare_at_price": 1450.0,
+      "stock": 5,
+      "featured": true,
+      "bestseller": true,
+      "badge": "Artisan Crafted",
+      "image": "/static/images/chair_walnut.jpg",
+      "maker": "Verve Woodworks, Portland",
+      "lead_time": "In stock — ships in 2–4 days",
+      "dimensions": {
+        "width_in": 31,
+        "depth_in": 33,
+        "height_in": 31,
+        "seat_height_in": 16
+      },
+      "weight_lbs": 46,
+      "materials": [
+        "Mortise-and-tenon solid American black walnut frame",
+        "Full-grain vegetable-tanned cognac aniline leather",
+        "Hand-rubbed matte plant-oil timber finish"
+      ],
+      "care": "Condition leather twice annually with neutral beeswax balm. Dust walnut frame with a dry microfiber cloth.",
+      "finishes": [
+        {
+          "name": "Cognac Saddle",
+          "hex": "#9A5B37"
+        },
+        {
+          "name": "Espresso Leather",
+          "hex": "#4E372B"
+        },
+        {
+          "name": "Warm Sand Linen",
+          "hex": "#D5C8B6"
+        }
+      ],
+      "description": "An heirloom accent chair defined by flowing hand-sanded armrests and deep, pitched seating geometry. Over years of daily use, the full-grain cognac leather develops a rich natural patina that deepens alongside the grain of the walnut.",
+      "rating": 5.0,
+      "review_count": 1,
+      "created_at": "2026-10-15T10:30:00+00:00"
+    },
+    {
+      "product_id": "ff-table-verona",
+      "sku": "FF-LIV-003",
+      "name": "Verona Travertine Coffee Table",
+      "subtitle": "Honed Roman travertine oval slab on fluted cylindrical plinths",
+      "category": "Living Room",
+      "style": "Architectural",
+      "primary_material": "Roman Travertine",
+      "price": 1640.0,
+      "compare_at_price": 0.0,
+      "stock": 2,
+      "featured": true,
+      "bestseller": false,
+      "badge": "Limited Stock",
+      "image": "/static/images/table_travertine.jpg",
+      "maker": "Pietra Studio, Tivoli",
+      "lead_time": "Only 2 left — crated freight shipping",
+      "dimensions": {
+        "width_in": 54,
+        "depth_in": 28,
+        "height_in": 14,
+        "seat_height_in": 0
+      },
+      "weight_lbs": 182,
+      "materials": [
+        "Quarried Italian honed beige Roman travertine",
+        "Matte breathable stone sealer for spill resistance",
+        "Four CNC-fluted solid stone pedestal columns"
+      ],
+      "care": "Use coasters under acidic drinks. Wipe with warm water and pH-neutral stone cleanser only.",
+      "finishes": [
+        {
+          "name": "Honed Cream Travertine",
+          "hex": "#DED4C3"
+        },
+        {
+          "name": "Warm Sand Travertine",
+          "hex": "#C8B8A2"
+        }
+      ],
+      "description": "Quarried outside Rome, every Verona coffee table showcases unique natural veining and subtle mineral pores. The bullnose oval top floats effortlessly atop four fluted architectural columns, turning your living room centerpiece into living sculpture.",
+      "rating": 4.8,
+      "review_count": 1,
+      "created_at": "2026-10-18T14:00:00+00:00"
+    },
+    {
+      "product_id": "ff-dining-nordic",
+      "sku": "FF-DIN-001",
+      "name": "Nordic White Oak Dining Table",
+      "subtitle": "Six-to-eight seat dining table crafted from European white oak",
+      "category": "Dining",
+      "style": "Scandinavian",
+      "primary_material": "White Oak",
+      "price": 1890.0,
+      "compare_at_price": 2150.0,
+      "stock": 7,
+      "featured": true,
+      "bestseller": true,
+      "badge": "Sustainable Oak",
+      "image": "/static/images/dining_oak.jpg",
+      "maker": "Krono Joinery, Aarhus",
+      "lead_time": "In stock — ships in 4–6 days",
+      "dimensions": {
+        "width_in": 84,
+        "depth_in": 39,
+        "height_in": 30,
+        "seat_height_in": 0
+      },
+      "weight_lbs": 132,
+      "materials": [
+        "100% FSC-certified solid European white oak planks",
+        "Softly chamfered bullnose edge profile",
+        "Zero-VOC matte hardwax oil finish"
+      ],
+      "care": "Wipe spills promptly with a damp cloth and dry immediately. Re-oil lightly every 18–24 months.",
+      "finishes": [
+        {
+          "name": "Natural White Oak",
+          "hex": "#D2B794"
+        },
+        {
+          "name": "Smoked Oak",
+          "hex": "#7D644B"
+        },
+        {
+          "name": "Soaped Pale Oak",
+          "hex": "#E3D6C3"
+        }
+      ],
+      "description": "Designed around unhurried dinners and honest carpentry, the Nordic dining table balances generous 84-inch seating space with a graceful splayed leg stance that keeps the silhouette visually light.",
+      "rating": 4.9,
+      "review_count": 1,
+      "created_at": "2026-10-20T08:15:00+00:00"
+    },
+    {
+      "product_id": "ff-dining-atelier",
+      "sku": "FF-DIN-002",
+      "name": "Atelier Cane & Ash Dining Chair",
+      "subtitle": "Blackened solid ash armchair with hand-woven natural rattan cane",
+      "category": "Dining",
+      "style": "Minimalist",
+      "primary_material": "Cane & Ash",
+      "price": 465.0,
+      "compare_at_price": 0.0,
+      "stock": 18,
+      "featured": false,
+      "bestseller": true,
+      "badge": "New Arrival",
+      "image": "/static/images/dining_rattan.jpg",
+      "maker": "Sable & Reed, Kyoto",
+      "lead_time": "In stock — ships in 2–3 days",
+      "dimensions": {
+        "width_in": 22,
+        "depth_in": 21,
+        "height_in": 31,
+        "seat_height_in": 18
+      },
+      "weight_lbs": 14,
+      "materials": [
+        "Steam-bent solid ash frame in matte charcoal stain",
+        "Breathable hand-woven octagonal natural cane webbing",
+        "Ergonomic recessed armrest profile"
+      ],
+      "care": "Dust cane with a dry soft bristle brush. Avoid placing directly next to dry radiator heat.",
+      "finishes": [
+        {
+          "name": "Ebonized Ash / Cane",
+          "hex": "#2A2623"
+        },
+        {
+          "name": "Natural Oak / Cane",
+          "hex": "#C8AD8A"
+        }
+      ],
+      "description": "Graphic blackened ash framing meets airy natural cane webbing in a dining chair that feels as composed around a conference table as it does in a sunlit breakfast nook.",
+      "rating": 4.7,
+      "review_count": 1,
+      "created_at": "2026-10-24T11:20:00+00:00"
+    },
+    {
+      "product_id": "ff-bed-calm",
+      "sku": "FF-BED-001",
+      "name": "Calm Belgian Linen Platform Bed",
+      "subtitle": "Low-profile upholstered queen/king bed with soft chamfered headboard",
+      "category": "Bedroom",
+      "style": "Minimalist",
+      "primary_material": "Belgian Linen",
+      "price": 1750.0,
+      "compare_at_price": 1980.0,
+      "stock": 6,
+      "featured": true,
+      "bestseller": false,
+      "badge": "Editor's Pick",
+      "image": "/static/images/bed_linen.jpg",
+      "maker": "Loom & Timber, Antwerp",
+      "lead_time": "In stock — ships in 5–7 days",
+      "dimensions": {
+        "width_in": 68,
+        "depth_in": 87,
+        "height_in": 43,
+        "seat_height_in": 13
+      },
+      "weight_lbs": 165,
+      "materials": [
+        "Stone-washed Belgian flax linen slipcover upholstery",
+        "Solid birch bentwood euro-slat support system (no box spring needed)",
+        "Corner-blocked kiln-dried hardwood platform frame"
+      ],
+      "care": "Spot clean with mild upholstery soap; removable perimeter panels can be professionally dry-cleaned.",
+      "finishes": [
+        {
+          "name": "Oatmeal Flax",
+          "hex": "#DCD3C5"
+        },
+        {
+          "name": "Warm Alabaster",
+          "hex": "#F0ECE4"
+        },
+        {
+          "name": "Sage Olive",
+          "hex": "#7D8576"
+        }
+      ],
+      "description": "Tailored with clean architectural proportions and softly cushioned edges, the Calm platform bed transforms bedrooms into serene sanctuaries. Deeply upholstered in tactile Belgian flax linen that breathes comfortably across every season.",
+      "rating": 4.9,
+      "review_count": 0,
+      "created_at": "2026-10-28T13:10:00+00:00"
+    },
+    {
+      "product_id": "ff-nightstand-marlo",
+      "sku": "FF-BED-002",
+      "name": "Marlo Fluted Walnut Nightstand",
+      "subtitle": "Architectural bedside table with fluted drawer front & brass accents",
+      "category": "Bedroom",
+      "style": "Mid-Century",
+      "primary_material": "Solid Walnut",
+      "price": 595.0,
+      "compare_at_price": 0.0,
+      "stock": 3,
+      "featured": false,
+      "bestseller": true,
+      "badge": "Low Stock",
+      "image": "/static/images/nightstand_walnut.jpg",
+      "maker": "Verve Woodworks, Portland",
+      "lead_time": "Low stock — ships in 2–4 days",
+      "dimensions": {
+        "width_in": 22,
+        "depth_in": 16,
+        "height_in": 23,
+        "seat_height_in": 0
+      },
+      "weight_lbs": 34,
+      "materials": [
+        "Solid American walnut casework and carved fluted drawer front",
+        "Soft-close concealed undermount steel drawer glides",
+        "Unlacquered brushed brass pull and ferrule leg caps"
+      ],
+      "care": "Dust softly along fluted grooves. Use felt pads under ceramic lamps or stoneware vessels.",
+      "finishes": [
+        {
+          "name": "Rich Walnut / Brass",
+          "hex": "#6E4A34"
+        },
+        {
+          "name": "Natural Oak / Brass",
+          "hex": "#CBB08D"
+        }
+      ],
+      "description": "Tactile vertical fluting catches soft bedside lamplight while brushed brass ferrules ground its tapered legs. A generously sized soft-close drawer keeps books, glasses, and chargers quietly tucked out of sight.",
+      "rating": 4.8,
+      "review_count": 0,
+      "created_at": "2026-11-01T15:00:00+00:00"
+    },
+    {
+      "product_id": "ff-desk-aalto",
+      "sku": "FF-OFF-001",
+      "name": "Aalto Solid Oak Writing Desk",
+      "subtitle": "Streamlined studio desk with concealed drawer and beveled top",
+      "category": "Home Office",
+      "style": "Scandinavian",
+      "primary_material": "White Oak",
+      "price": 980.0,
+      "compare_at_price": 1120.0,
+      "stock": 9,
+      "featured": true,
+      "bestseller": false,
+      "badge": "Studio Favorite",
+      "image": "/static/images/desk_oak.jpg",
+      "maker": "Krono Joinery, Aarhus",
+      "lead_time": "In stock — ships in 3–5 days",
+      "dimensions": {
+        "width_in": 56,
+        "depth_in": 26,
+        "height_in": 30,
+        "seat_height_in": 0
+      },
+      "weight_lbs": 72,
+      "materials": [
+        "Solid quarter-sawn European white oak tabletop and legs",
+        "Integrated soft-close central stationery drawer with finger pull",
+        "Rear underside cable pass-through groove"
+      ],
+      "care": "Clean with slightly damp lint-free cloth and dry thoroughly. Avoid harsh ammonia cleaners.",
+      "finishes": [
+        {
+          "name": "Natural White Oak",
+          "hex": "#D5BA96"
+        },
+        {
+          "name": "Smoked Walnut",
+          "hex": "#664836"
+        }
+      ],
+      "description": "Purpose-built for focused, clutter-free workdays. The Aalto desk offers a generous warm oak surface, recessed solid wood drawer pull, and whisper-quiet cable routing that keeps home studios calm and composed.",
+      "rating": 4.9,
+      "review_count": 0,
+      "created_at": "2026-11-04T09:45:00+00:00"
+    },
+    {
+      "product_id": "ff-set-kyoto",
+      "sku": "FF-SET-001",
+      "name": "Kyoto Complete Living Room Set",
+      "subtitle": "Curated 3-piece ensemble: Soraia Sofa, Kova Chair & Verona Table",
+      "category": "Curated Sets",
+      "style": "Organic Modern",
+      "primary_material": "Bouclé",
+      "price": 4790.0,
+      "compare_at_price": 5410.0,
+      "stock": 4,
+      "featured": true,
+      "bestseller": true,
+      "badge": "Save $620",
+      "image": "/static/images/hero_living_room.jpg",
+      "maker": "FurnishFusion Curated Collection",
+      "lead_time": "Ships together with complimentary white-glove delivery",
+      "dimensions": {
+        "width_in": 120,
+        "depth_in": 96,
+        "height_in": 31,
+        "seat_height_in": 17
+      },
+      "weight_lbs": 376,
+      "materials": [
+        "1× Soraia Curved Bouclé Sofa (Warm Ivory)",
+        "1× Kova Solid Walnut Lounge Chair",
+        "1× Verona Honed Roman Travertine Coffee Table",
+        "Complimentary fabric & stone care kit included"
+      ],
+      "care": "Individual care guides provided for wool bouclé upholstery, oiled walnut timber, and sealed travertine.",
+      "finishes": [
+        {
+          "name": "Warm Alabaster Suite",
+          "hex": "#EFE9DF"
+        },
+        {
+          "name": "Earth & Cognac Suite",
+          "hex": "#B78F72"
+        }
+      ],
+      "description": "Harmonized by our in-house interior architects for effortless balance, proportion, and tonal warmth. Includes our signature bouclé sofa, walnut lounge chair, and Roman travertine coffee table at a curated bundle savings of $620.",
+      "rating": 5.0,
+      "review_count": 0,
+      "created_at": "2026-11-08T12:00:00+00:00"
+    }
+  ],
+  "users": [
+    {
+      "user_id": "usr-admin-01",
+      "name": "Elena Rostova",
+      "email": "admin@furnishfusion.studio",
+      "role": "admin",
+      "created_at": "2026-09-01T08:00:00+00:00"
+    },
+    {
+      "user_id": "usr-cust-01",
+      "name": "Claire Bennett",
+      "email": "claire.bennett@example.com",
+      "role": "customer",
+      "created_at": "2026-10-05T10:15:00+00:00"
+    }
+  ],
+  "carts": {},
+  "wishlists": {
+    "usr-cust-01": [
+      "ff-sofa-soraia",
+      "ff-table-verona"
+    ]
+  },
+  "orders": [
+    {
+      "order_id": "FF-2026-4801",
+      "user_id": "usr-cust-01",
+      "customer_name": "Claire Bennett",
+      "customer_email": "claire.bennett@example.com",
+      "status": "Delivered",
+      "items": [
+        {
+          "product_id": "ff-dining-nordic",
+          "name": "Nordic White Oak Dining Table",
+          "finish": "Natural White Oak",
+          "price": 1890.0,
+          "quantity": 1,
+          "image": "/static/images/dining_oak.jpg"
+        },
+        {
+          "product_id": "ff-dining-atelier",
+          "name": "Atelier Cane & Ash Dining Chair",
+          "finish": "Ebonized Ash / Cane",
+          "price": 465.0,
+          "quantity": 4,
+          "image": "/static/images/dining_rattan.jpg"
+        }
+      ],
+      "subtotal": 3750.0,
+      "discount": 562.5,
+      "promo_code": "FURNISH15",
+      "shipping": 0.0,
+      "delivery_tier": "white_glove",
+      "delivery_label": "White-Glove In-Room Setup",
+      "delivery_eta": "5–7 business days",
+      "tax": 255.0,
+      "total": 3442.5,
+      "shipping_address": {
+        "full_name": "Claire Bennett",
+        "phone": "+1 (415) 555-0194",
+        "line1": "418 Pacific Heights Blvd",
+        "city": "San Francisco",
+        "state": "CA",
+        "postal_code": "94115",
+        "country": "United States"
+      },
+      "notes": "Service elevator available until 5 PM.",
+      "status_history": [
+        {
+          "status": "Pending",
+          "timestamp": "2026-11-10T10:00:00+00:00",
+          "note": "Order received."
+        },
+        {
+          "status": "Confirmed",
+          "timestamp": "2026-11-10T12:30:00+00:00",
+          "note": "Reserved at Aarhus dispatch."
+        },
+        {
+          "status": "Crafted & Packed",
+          "timestamp": "2026-11-12T09:15:00+00:00",
+          "note": "Quality checked and crated."
+        },
+        {
+          "status": "Out for Delivery",
+          "timestamp": "2026-11-15T08:00:00+00:00",
+          "note": "White-glove crew en route."
+        },
+        {
+          "status": "Delivered",
+          "timestamp": "2026-11-15T14:20:00+00:00",
+          "note": "Installed in dining room."
+        }
+      ],
+      "created_at": "2026-11-10T10:00:00+00:00",
+      "updated_at": "2026-11-15T14:20:00+00:00"
+    },
+    {
+      "order_id": "FF-2026-4812",
+      "user_id": "usr-cust-01",
+      "customer_name": "Claire Bennett",
+      "customer_email": "claire.bennett@example.com",
+      "status": "Out for Delivery",
+      "items": [
+        {
+          "product_id": "ff-chair-kova",
+          "name": "Kova Walnut Lounge Chair",
+          "finish": "Cognac Saddle",
+          "price": 1290.0,
+          "quantity": 1,
+          "image": "/static/images/chair_walnut.jpg"
+        }
+      ],
+      "subtotal": 1290.0,
+      "discount": 129.0,
+      "promo_code": "WELCOME10",
+      "shipping": 0.0,
+      "delivery_tier": "standard",
+      "delivery_label": "Standard Curbside Delivery",
+      "delivery_eta": "7–10 business days",
+      "tax": 92.88,
+      "total": 1253.88,
+      "shipping_address": {
+        "full_name": "Claire Bennett",
+        "phone": "+1 (415) 555-0194",
+        "line1": "418 Pacific Heights Blvd",
+        "city": "San Francisco",
+        "state": "CA",
+        "postal_code": "94115",
+        "country": "United States"
+      },
+      "notes": "",
+      "status_history": [
+        {
+          "status": "Pending",
+          "timestamp": "2026-12-12T15:10:00+00:00",
+          "note": "Order received."
+        },
+        {
+          "status": "Confirmed",
+          "timestamp": "2026-12-12T16:40:00+00:00",
+          "note": "Verified inventory."
+        },
+        {
+          "status": "Crafted & Packed",
+          "timestamp": "2026-12-15T10:00:00+00:00",
+          "note": "Dispatched from Portland workshop."
+        },
+        {
+          "status": "Out for Delivery",
+          "timestamp": "2026-12-20T09:15:00+00:00",
+          "note": "Local carrier scheduled today."
+        }
+      ],
+      "created_at": "2026-12-12T15:10:00+00:00",
+      "updated_at": "2026-12-20T09:15:00+00:00"
+    },
+    {
+      "order_id": "FF-2026-4819",
+      "user_id": "usr-guest-seed3",
+      "customer_name": "Julian Mercer",
+      "customer_email": "julian.mercer@example.com",
+      "status": "Confirmed",
+      "items": [
+        {
+          "product_id": "ff-table-verona",
+          "name": "Verona Travertine Coffee Table",
+          "finish": "Honed Cream Travertine",
+          "price": 1640.0,
+          "quantity": 1,
+          "image": "/static/images/table_travertine.jpg"
+        }
+      ],
+      "subtotal": 1640.0,
+      "discount": 0.0,
+      "promo_code": null,
+      "shipping": 149.0,
+      "delivery_tier": "white_glove",
+      "delivery_label": "White-Glove In-Room Setup",
+      "delivery_eta": "5–7 business days",
+      "tax": 131.2,
+      "total": 1920.2,
+      "shipping_address": {
+        "full_name": "Julian Mercer",
+        "phone": "+1 (212) 555-0148",
+        "line1": "82 Crosby Street, Loft 4B",
+        "city": "New York",
+        "state": "NY",
+        "postal_code": "10012",
+        "country": "United States"
+      },
+      "notes": "Call 30 minutes prior to arrival.",
+      "status_history": [
+        {
+          "status": "Pending",
+          "timestamp": "2026-12-19T11:00:00+00:00",
+          "note": "Order received."
+        },
+        {
+          "status": "Confirmed",
+          "timestamp": "2026-12-19T13:20:00+00:00",
+          "note": "Crated for white-glove freight."
+        }
+      ],
+      "created_at": "2026-12-19T11:00:00+00:00",
+      "updated_at": "2026-12-19T13:20:00+00:00"
+    }
+  ],
+  "reviews": [
+    {
+      "product_id": "ff-sofa-soraia",
+      "review_id": "rev-1001",
+      "user_id": "usr-cust-01",
+      "author": "Claire Bennett",
+      "rating": 5,
+      "title": "Even more sculptural in person",
+      "comment": "The bouclé weave feels remarkably substantial and resists daily wear beautifully. Soft yet genuinely supportive for long evenings.",
+      "verified": true,
+      "created_at": "2026-11-12T16:20:00+00:00"
+    },
+    {
+      "product_id": "ff-sofa-soraia",
+      "review_id": "rev-1002",
+      "author": "Marcus Lind",
+      "user_id": "usr-guest-seed1",
+      "rating": 5,
+      "title": "Centerpiece of our loft",
+      "comment": "Delivery team assembled it in ten minutes. The warm ivory reads serene without feeling stark under afternoon sun.",
+      "verified": true,
+      "created_at": "2026-11-19T14:05:00+00:00"
+    },
+    {
+      "product_id": "ff-chair-kova",
+      "review_id": "rev-1003",
+      "user_id": "usr-guest-seed2",
+      "author": "Priya Nair",
+      "rating": 5,
+      "title": "Heirloom-grade walnut joinery",
+      "comment": "Every curve along the armrests is silky smooth. The cognac leather smells incredible and already looks timeless in my reading corner.",
+      "verified": true,
+      "created_at": "2026-11-22T09:40:00+00:00"
+    },
+    {
+      "product_id": "ff-table-verona",
+      "review_id": "rev-1004",
+      "user_id": "usr-guest-seed3",
+      "author": "Hannah Morales",
+      "rating": 5,
+      "title": "Real stone presence",
+      "comment": "Heavy, honest Roman travertine with gorgeous subtle veining. The fluted legs elevate the entire living room.",
+      "verified": true,
+      "created_at": "2026-11-25T18:10:00+00:00"
+    },
+    {
+      "product_id": "ff-dining-nordic",
+      "review_id": "rev-1005",
+      "user_id": "usr-guest-seed4",
+      "author": "David Kim",
+      "rating": 5,
+      "title": "Warmth and craftsmanship",
+      "comment": "Easily seats eight during family dinners. The matte hardwax finish hides small everyday scuffs gracefully.",
+      "verified": true,
+      "created_at": "2026-12-01T11:30:00+00:00"
+    },
+    {
+      "product_id": "ff-dining-atelier",
+      "review_id": "rev-1006",
+      "user_id": "usr-cust-01",
+      "author": "Claire Bennett",
+      "rating": 5,
+      "title": "Surprisingly light & comfortable",
+      "comment": "We ordered six to pair with the Nordic Oak Table. The blackened ash and natural cane contrast looks straight out of a design journal.",
+      "verified": true,
+      "created_at": "2026-12-04T15:50:00+00:00"
+    }
+  ],
+  "inquiries": [
+    {
+      "inquiry_id": "INQ-901",
+      "name": "Maya Patel",
+      "email": "maya.patel@example.com",
+      "phone": "+1 (310) 555-0177",
+      "room_type": "Living Room",
+      "budget": "$5,000 – $10,000",
+      "message": "Looking for custom fabric swatches of the Soraia sofa paired with the Verona travertine table for a sunlit coastal bungalow.",
+      "status": "Reviewed",
+      "curator_note": "Dispatched Warm Ivory & Oatmeal Stone swatch kit via priority post.",
+      "created_at": "2026-12-16T09:30:00+00:00"
+    },
+    {
+      "inquiry_id": "INQ-902",
+      "name": "Daniel Cho",
+      "email": "daniel.cho@example.com",
+      "phone": "+1 (206) 555-0123",
+      "room_type": "Home Office",
+      "budget": "$2,000 – $5,000",
+      "message": "Can the Aalto Solid Oak Writing Desk be commissioned in a custom 68-inch width for our architecture studio?",
+      "status": "New",
+      "curator_note": "",
+      "created_at": "2026-12-20T17:15:00+00:00"
+    }
+  ],
+  "newsletter": [
+    "claire.bennett@example.com"
+  ],
+  "notifications": [
+    {
+      "notification_id": "sns-sim-1001",
+      "event_type": "ORDER_PLACED",
+      "subject": "FurnishFusion Order Confirmed — FF-2026-4819",
+      "message": "Order FF-2026-4819 placed by Julian Mercer ($1,920.20, 1 item). Delivery: White-Glove In-Room Setup.",
+      "channel": "SIMULATED_SNS",
+      "topic_arn": "arn:aws:sns:local-demo:000000000000:FurnishFusion-Events",
+      "aws_message_id": "sim-msg-4819a2f0",
+      "status": "SIMULATED",
+      "timestamp": "2026-12-19T11:00:05+00:00"
+    },
+    {
+      "notification_id": "sns-sim-1002",
+      "event_type": "LOW_STOCK_ALERT",
+      "subject": "Low Inventory Alert — Verona Travertine Coffee Table",
+      "message": "SKU FF-LIV-003 (Verona Travertine Coffee Table) now has 2 units remaining (threshold: 3).",
+      "channel": "SIMULATED_SNS",
+      "topic_arn": "arn:aws:sns:local-demo:000000000000:FurnishFusion-Events",
+      "aws_message_id": "sim-msg-lowstock-03",
+      "status": "SIMULATED",
+      "timestamp": "2026-12-19T11:00:06+00:00"
+    },
+    {
+      "notification_id": "sns-sim-1003",
+      "event_type": "ORDER_STATUS_UPDATED",
+      "subject": "Order FF-2026-4812 is Out for Delivery",
+      "message": "Order FF-2026-4812 for Claire Bennett moved to 'Out for Delivery'. Local carrier scheduled today.",
+      "channel": "SIMULATED_SNS",
+      "topic_arn": "arn:aws:sns:local-demo:000000000000:FurnishFusion-Events",
+      "aws_message_id": "sim-msg-4812ofd",
+      "status": "SIMULATED",
+      "timestamp": "2026-12-20T09:15:02+00:00"
+    },
+    {
+      "notification_id": "sns-sim-1004",
+      "event_type": "CUSTOM_INQUIRY_RECEIVED",
+      "subject": "Bespoke Design Inquiry INQ-902 — Daniel Cho",
+      "message": "New Home Office inquiry ($2,000 – $5,000) received from daniel.cho@example.com.",
+      "channel": "SIMULATED_SNS",
+      "topic_arn": "arn:aws:sns:local-demo:000000000000:FurnishFusion-Events",
+      "aws_message_id": "sim-msg-inq902",
+      "status": "SIMULATED",
+      "timestamp": "2026-12-20T17:15:03+00:00"
+    }
+  ]
+}
