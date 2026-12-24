@@ -3,6 +3,7 @@
   "use strict";
 
   const STORE_KEY = "furnishfusion_gh_pages_v1";
+  const SESSION_KEY = "furnishfusion_gh_session_v1";
   const CATEGORIES = ["Living Room", "Dining", "Bedroom", "Home Office", "Curated Sets"];
   const STYLES = ["Scandinavian", "Mid-Century", "Architectural", "Organic Modern", "Minimalist"];
   const MATERIALS = ["Solid Walnut", "White Oak", "Roman Travertine", "Belgian Linen", "Bouclé", "Cane & Ash"];
@@ -20,6 +21,58 @@
 
   let db = null;
   let activePromo = null;
+
+  async function hashPassword(password, salt) {
+    const input = `ff:${salt}:${password}`;
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    let h = 2166136261;
+    for (let i = 0; i < input.length; i++) {
+      h ^= input.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return "fnv-" + (h >>> 0).toString(16);
+  }
+
+  function getSessionUserId() {
+    try {
+      return localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function setSessionUserId(uid, remember = true) {
+    try {
+      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      if (uid) (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, uid);
+    } catch (_) {}
+  }
+
+  function getCurrentUser() {
+    const uid = getSessionUserId();
+    if (!uid || !db || !Array.isArray(db.users)) return null;
+    return db.users.find((u) => u.user_id === uid) || null;
+  }
+
+  function userInitials(name) {
+    const parts = String(name || "U").trim().split(/\s+/);
+    return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+  }
+
+  async function ensureDefaultUsers() {
+    if (!Array.isArray(db.users)) db.users = [];
+    const ensure = async (user_id, name, email, pass, role) => {
+      if (db.users.some((u) => u.email.toLowerCase() === email)) return;
+      const salt = "seed-" + user_id;
+      db.users.push({ user_id, name, email, role, salt, pw_hash: await hashPassword(pass, salt), created_at: "2026-10-01T08:00:00Z" });
+    };
+    await ensure("usr-admin-01", "Elena Rostova", "admin@furnishfusion.studio", "Admin@2026", "admin");
+    await ensure("usr-cust-01", "Claire Bennett", "claire.bennett@example.com", "Furnish@2026", "customer");
+  }
 
   const esc = (s) =>
     String(s ?? "")
@@ -80,6 +133,7 @@
           if (db && Array.isArray(db.products)) {
             if (!Array.isArray(db.cart)) db.cart = [];
             if (!Array.isArray(db.wishlistIds)) db.wishlistIds = ["ff-sofa-soraia", "ff-table-verona"];
+            await ensureDefaultUsers();
             return;
           }
         }
@@ -95,7 +149,9 @@
       cart: [],
       wishlistIds: ["ff-sofa-soraia", "ff-table-verona"],
       newsletter: seed.newsletter || [],
+      users: [],
     };
+    await ensureDefaultUsers();
     saveDb();
   }
 
@@ -397,8 +453,8 @@
             <h3 class="mb-2">Shipping &amp; Delivery</h3>
             <form id="ghCheckoutForm">
               <div class="form-row">
-                <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="cName" value="Aarav Sharma" required></div>
-                <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-control" id="cEmail" value="aarav@example.com" required></div>
+                <div class="form-group"><label class="form-label">Full Name *</label><input class="form-control" id="cName" value="${esc(getCurrentUser()?.name || "Aarav Sharma")}" required></div>
+                <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-control" id="cEmail" value="${esc(getCurrentUser()?.email || "aarav@example.com")}" required></div>
               </div>
               <div class="form-group"><label class="form-label">Street Address *</label><input class="form-control" id="cAddr" value="24 Indiranagar 100ft Rd" required></div>
               <div class="form-row">
@@ -524,10 +580,92 @@
     });
   }
 
+  function renderNavAuth() {
+    const slot = document.getElementById("navAuthSlot");
+    if (!slot) return;
+    const user = getCurrentUser();
+    if (!user) {
+      slot.innerHTML = `
+        <a href="#auth" class="btn btn-primary btn-sm nav-signin-btn" id="navSignInLink" aria-label="Sign in or create account">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Sign In</span>
+        </a>`;
+      return;
+    }
+    slot.innerHTML = `
+      <div class="account-menu" id="accountMenu">
+        <button type="button" class="account-trigger" id="accountTrigger" aria-expanded="false" aria-haspopup="menu">
+          <span class="account-avatar">${esc(userInitials(user.name))}</span>
+          <span class="account-name text-sm">${esc(user.name.split(/\s+/)[0])}</span>
+          <svg class="account-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="account-dropdown" id="accountDropdown" role="menu">
+          <div class="account-dropdown-head">
+            <strong>${esc(user.name)}</strong>
+            <span class="text-xs text-muted">${esc(user.email)}</span>
+            <span class="badge ${user.role === "admin" ? "badge-accent" : "badge-sage"} mt-1">${user.role === "admin" ? "Curator Admin" : "Member Account"}</span>
+          </div>
+          <a href="#orders" class="account-item" role="menuitem">My Orders</a>
+          <a href="#orders?tab=wishlist" class="account-item" role="menuitem">Saved Wishlist</a>
+          ${user.role === "admin" ? `<a href="#admin" class="account-item" role="menuitem">Studio Console</a>` : ""}
+          <div class="account-divider"></div>
+          <button type="button" class="account-item account-signout" id="ghLogoutBtn" role="menuitem">Sign Out</button>
+        </div>
+      </div>`;
+
+    const menu = document.getElementById("accountMenu");
+    const trigger = document.getElementById("accountTrigger");
+    trigger?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = menu.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", String(open));
+    });
+    document.getElementById("ghLogoutBtn")?.addEventListener("click", () => {
+      setSessionUserId(null);
+      renderNavAuth();
+      toast("Signed out successfully.", "success");
+      window.location.hash = "#home";
+    });
+  }
+
   function renderAdmin() {
+    const user = getCurrentUser();
+    const root = document.getElementById("adminRoot");
+    if (!user || user.role !== "admin") {
+      root.innerHTML = `
+        <div class="card" style="max-width:600px;margin:1.5rem auto;text-align:center;padding:2.75rem 2rem;">
+          <span class="badge badge-accent mb-2">Curator Access Required</span>
+          <h2>Sign in as Studio Admin</h2>
+          <p class="mt-1">The Studio Console manages inventory status, customer order dispatch, and simulated Amazon SNS event logs.</p>
+          <div class="demo-creds mt-3" style="text-align:left;">
+            <div class="demo-cred-row">
+              <span><strong>Email:</strong> <span class="mono">admin@furnishfusion.studio</span></span>
+              <span><strong>Password:</strong> <span class="mono">Admin@2026</span></span>
+            </div>
+          </div>
+          <div class="flex-gap mt-3" style="justify-content:center;">
+            <button type="button" class="btn btn-accent" id="ghQuickAdminBtn">Sign In as Curator Admin</button>
+            <a href="#auth" class="btn btn-ghost">Go to Sign-In Page</a>
+          </div>
+        </div>`;
+      document.getElementById("ghQuickAdminBtn")?.addEventListener("click", () => {
+        const admin = db.users.find((u) => u.role === "admin");
+        if (admin) {
+          setSessionUserId(admin.user_id, true);
+          renderNavAuth();
+          toast(`Welcome back, ${admin.name}.`, "success");
+          renderAdmin();
+        }
+      });
+      return;
+    }
+
     const activeRev = db.orders.filter((o) => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total || 0), 0);
     const lowStock = db.products.filter((p) => p.stock <= 3).length;
-    document.getElementById("adminRoot").innerHTML = `
+    root.innerHTML = `
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Active Revenue</div><div class="kpi-value">${fmtCurrency(activeRev)}</div><div class="kpi-sub">${db.orders.filter((o) => o.status !== "Cancelled").length} active orders</div></div>
         <div class="kpi-card"><div class="kpi-label">Catalog Pieces</div><div class="kpi-value">${db.products.length}</div><div class="kpi-sub">${lowStock} low stock (&le;3)</div></div>
@@ -575,7 +713,11 @@
     const params = new URLSearchParams(queryPart || "");
     const segs = pathPart.split("/");
     let route = segs[0] || "home";
-    if (!["home", "catalog", "product", "cart", "orders", "about", "admin"].includes(route)) route = "home";
+    if (!["home", "catalog", "product", "cart", "orders", "about", "admin", "auth"].includes(route)) route = "home";
+
+    if (route === "auth" && getCurrentUser()) {
+      route = getCurrentUser().role === "admin" ? "admin" : "home";
+    }
 
     document.querySelectorAll(".spa-view").forEach((v) => v.classList.toggle("is-active", v.id === `view-${route}`));
     document.querySelectorAll(".nav-link").forEach((l) => l.classList.toggle("active", l.dataset.route === route));
@@ -608,7 +750,6 @@
       if (hf && y < 900) hf.style.transform = `translate3d(0, ${Math.round(y * -0.1)}px, 0)`;
     }, { passive: true });
 
-    // Rotating hero words
     const rotator = document.querySelector(".word-rotator");
     if (rotator) {
       const slots = Array.from(rotator.querySelectorAll(".word-slot"));
@@ -629,7 +770,6 @@
       }, 2800);
     }
 
-    // Hero count-up stats
     document.querySelectorAll("[data-countup]").forEach((el) => {
       const target = Number(el.dataset.countup || 0);
       const dec = Number(el.dataset.decimals || 0);
@@ -645,11 +785,150 @@
     });
   }
 
+  function initAuthControls() {
+    const showErr = (id, msg) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg || "";
+      el.style.display = msg ? "block" : "none";
+    };
+
+    document.querySelectorAll("[data-auth-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.authTab;
+        document.querySelectorAll("[data-auth-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("#view-auth .tab-pane").forEach((p) => p.classList.toggle("active", p.id === target));
+      });
+    });
+
+    document.querySelectorAll("[data-gh-pw]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const inp = document.getElementById(btn.dataset.ghPw);
+        if (!inp) return;
+        const show = inp.type === "password";
+        inp.type = show ? "text" : "password";
+        btn.textContent = show ? "Hide" : "Show";
+      });
+    });
+
+    document.querySelectorAll("[data-gh-fill]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("ghLoginEmail").value = btn.dataset.ghFill;
+        document.getElementById("ghLoginPassword").value = btn.dataset.ghPass;
+        showErr("ghLoginError", "");
+        toast("Demo credentials filled — click Sign In.", "info");
+      });
+    });
+
+    const pwInput = document.getElementById("ghRegPassword");
+    const pwBar = document.getElementById("ghStrengthBar");
+    const pwText = document.getElementById("ghStrengthText");
+    pwInput?.addEventListener("input", () => {
+      const val = pwInput.value;
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      const labels = ["Too short", "Weak", "Fair", "Good", "Strong"];
+      const colors = ["#9f3932", "#c95b45", "#c78b35", "#5f7c63", "#4a5d4e"];
+      if (pwBar) {
+        pwBar.style.width = `${val.length ? Math.max(15, (score / 4) * 100) : 0}%`;
+        pwBar.style.backgroundColor = colors[score];
+      }
+      if (pwText) pwText.textContent = val.length ? `Strength: ${labels[score]}` : "Use 6+ characters with letters & numbers";
+    });
+
+    document.getElementById("ghForgotToggle")?.addEventListener("click", () => {
+      const f = document.getElementById("ghForgotForm");
+      const open = f.style.display === "none";
+      f.style.display = open ? "block" : "none";
+      if (open) document.getElementById("ghForgotEmail").value = document.getElementById("ghLoginEmail").value.trim();
+    });
+
+    document.getElementById("ghForgotForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("ghForgotEmail").value.trim().toLowerCase();
+      const status = document.getElementById("ghForgotStatus");
+      if (!email.includes("@")) {
+        status.style.color = "var(--danger)";
+        status.textContent = "Please enter a valid email address.";
+        return;
+      }
+      if (db.users.some((u) => u.email.toLowerCase() === email)) {
+        logSns("PASSWORD_RESET_REQUESTED", "Password Reset Request — FurnishFusion", `Reset link requested for ${email} (simulated).`);
+        saveDb();
+      }
+      status.style.color = "var(--sage)";
+      status.textContent = "If an account exists for that email, a password reset link has been dispatched (simulated).";
+      toast("Reset link dispatched (simulated).", "success");
+    });
+
+    document.getElementById("ghLoginForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showErr("ghLoginError", "");
+      const email = document.getElementById("ghLoginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("ghLoginPassword").value;
+      const remember = Boolean(document.getElementById("ghLoginRemember")?.checked);
+      const user = db.users.find((u) => u.email.toLowerCase() === email);
+      if (!user) return showErr("ghLoginError", "Invalid email or password.");
+      const hashed = await hashPassword(password, user.salt);
+      if (hashed !== user.pw_hash) return showErr("ghLoginError", "Invalid email or password.");
+      setSessionUserId(user.user_id, remember);
+      renderNavAuth();
+      toast(`Welcome back, ${user.name}.`, "success");
+      window.location.hash = user.role === "admin" ? "#admin" : "#home";
+    });
+
+    document.getElementById("ghRegisterForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showErr("ghRegisterError", "");
+      const name = document.getElementById("ghRegName").value.trim();
+      const email = document.getElementById("ghRegEmail").value.trim().toLowerCase();
+      const password = document.getElementById("ghRegPassword").value;
+      const confirmPw = document.getElementById("ghRegConfirm").value;
+      if (name.length < 2) return showErr("ghRegisterError", "Please enter your full name.");
+      if (!email.includes("@")) return showErr("ghRegisterError", "Please enter a valid email address.");
+      if (password.length < 6) return showErr("ghRegisterError", "Password must be at least 6 characters.");
+      if (password !== confirmPw) return showErr("ghRegisterError", "Passwords do not match.");
+      if (db.users.some((u) => u.email.toLowerCase() === email)) return showErr("ghRegisterError", "An account with this email already exists.");
+
+      const uid = "usr-" + Math.random().toString(36).slice(2, 10);
+      const salt = "u-" + Math.random().toString(36).slice(2, 10);
+      const user = { user_id: uid, name, email, role: "customer", salt, pw_hash: await hashPassword(password, salt), created_at: new Date().toISOString() };
+      db.users.push(user);
+      logSns("USER_REGISTERED", `New Member Joined — ${name}`, `${email} created a FurnishFusion account.`);
+      saveDb();
+      setSessionUserId(uid, true);
+      renderNavAuth();
+      toast(`Welcome to FurnishFusion, ${name}!`, "success");
+      e.target.reset();
+      window.location.hash = "#home";
+    });
+  }
+
   /* Bootstrap */
   async function boot() {
     await loadDb();
     setupCatalogControls();
+    initAuthControls();
+    renderNavAuth();
+    updateBadges();
     initMotion();
+
+    document.addEventListener("click", (e) => {
+      const menu = document.getElementById("accountMenu");
+      if (menu && !menu.contains(e.target)) {
+        menu.classList.remove("open");
+        document.getElementById("accountTrigger")?.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("accountMenu")?.classList.remove("open");
+        document.getElementById("accountTrigger")?.setAttribute("aria-expanded", "false");
+      }
+    });
 
     document.getElementById("mobileMenuBtn")?.addEventListener("click", () => {
       document.getElementById("mainNav")?.classList.toggle("open");
