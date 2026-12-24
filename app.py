@@ -79,6 +79,7 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = (
     os.environ.get("SESSION_COOKIE_SECURE", "false").lower() == "true"
 )
+app.config["PERMANENT_SESSION_LIFETIME"] = dt.timedelta(days=30)
 app.config["JSON_SORT_KEYS"] = False
 
 # ---------------------------------------------------------------------------
@@ -1857,6 +1858,7 @@ def api_auth_register():
         "created_at": utc_now_iso(),
     }
     repo.put_user(user)
+    session.permanent = bool(payload.get("remember_me", True))
     session["user_id"] = user["user_id"]
 
     # Merge guest cart & wishlist into the new account
@@ -1884,6 +1886,7 @@ def api_auth_login():
         return jsonify({"error": "Invalid email or password."}), 401
 
     guest_id = session.get("guest_id")
+    session.permanent = bool(payload.get("remember_me", False))
     session["user_id"] = user["user_id"]
 
     if guest_id and guest_id != user["user_id"]:
@@ -1894,6 +1897,24 @@ def api_auth_login():
             repo.set_wishlist_item(user["user_id"], pid, True)
 
     return jsonify({"user": sanitize_user(user), "message": f"Welcome back, {user['name']}."})
+
+
+@app.route("/api/auth/forgot", methods=["POST"])
+def api_auth_forgot():
+    payload = request.get_json(silent=True) or {}
+    email = (payload.get("email") or "").strip().lower()
+    if not is_valid_email(email):
+        return jsonify({"error": "Please enter a valid email address."}), 400
+    if repo.get_user_by_email(email):
+        notifier.publish(
+            event_type="PASSWORD_RESET_REQUESTED",
+            subject="Password Reset Request — FurnishFusion",
+            message=f"Password reset link requested for {email}. (Simulated in demo mode; no email sent.)",
+            metadata={"email": email},
+        )
+    return jsonify({
+        "message": "If an account exists for that email, a password reset link has been dispatched (simulated in demo mode)."
+    })
 
 
 @app.route("/api/auth/logout", methods=["POST"])

@@ -483,17 +483,40 @@
       });
     });
 
-    // Global Sign Out
+    // Account Dropdown Menu & Sign Out
+    const accMenu = document.getElementById("accountMenu");
+    const accTrigger = document.getElementById("accountTrigger");
+    if (accMenu && accTrigger) {
+      accTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = accMenu.classList.toggle("open");
+        accTrigger.setAttribute("aria-expanded", String(isOpen));
+      });
+      document.addEventListener("click", (e) => {
+        if (!accMenu.contains(e.target)) {
+          accMenu.classList.remove("open");
+          accTrigger.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          accMenu.classList.remove("open");
+          accTrigger.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
     const logoutBtn = document.getElementById("navLogoutBtn");
     if (logoutBtn) {
       logoutBtn.addEventListener("click", async () => {
-        if (!confirm("Sign out of your FurnishFusion account?")) return;
+        logoutBtn.disabled = true;
         try {
           await api("/api/auth/logout", { method: "POST" });
           toast("Signed out successfully.", "success");
-          setTimeout(() => (window.location.href = "/"), 500);
+          setTimeout(() => (window.location.href = "/"), 350);
         } catch (err) {
           toast(err.message, "error");
+          logoutBtn.disabled = false;
         }
       });
     }
@@ -1168,46 +1191,146 @@
 
   /* Auth Page */
   function initAuthPage() {
+    const showErr = (id, msg) => {
+      const box = document.getElementById(id);
+      if (!box) return;
+      if (msg) {
+        box.textContent = msg;
+        box.style.display = "block";
+      } else {
+        box.style.display = "none";
+      }
+    };
+
+    // Show / Hide password toggles
+    document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.togglePw);
+        if (!input) return;
+        const showing = input.type === "text";
+        input.type = showing ? "password" : "text";
+        btn.textContent = showing ? "Show" : "Hide";
+        btn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+      });
+    });
+
+    // Live password strength indicator
+    const pwInput = document.getElementById("regPassword");
+    const pwBar = document.getElementById("regStrengthBar");
+    const pwText = document.getElementById("regStrengthText");
+    pwInput?.addEventListener("input", () => {
+      const val = pwInput.value;
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+      const labels = ["Too short", "Weak", "Fair", "Good", "Strong"];
+      const colors = ["#9f3932", "#c95b45", "#c78b35", "#5f7c63", "#4a5d4e"];
+      const pct = val.length === 0 ? 0 : Math.max(15, (score / 4) * 100);
+      if (pwBar) {
+        pwBar.style.width = `${pct}%`;
+        pwBar.style.backgroundColor = colors[score];
+      }
+      if (pwText) {
+        pwText.textContent = val.length === 0 ? "Use 6+ characters with letters & numbers" : `Strength: ${labels[score]}`;
+      }
+    });
+
+    // Quick Demo Accounts fill
     document.querySelectorAll("[data-fill-email]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.getElementById("loginEmail").value = btn.dataset.fillEmail;
         document.getElementById("loginPassword").value = btn.dataset.fillPass;
+        showErr("loginError", "");
+        toast("Demo credentials filled — click Sign In.", "info");
       });
     });
 
+    // Forgot password panel
+    const forgotToggle = document.getElementById("forgotToggleBtn");
+    const forgotForm = document.getElementById("forgotForm");
+    forgotToggle?.addEventListener("click", () => {
+      const showing = forgotForm.style.display !== "none";
+      forgotForm.style.display = showing ? "none" : "block";
+      if (!showing) {
+        document.getElementById("forgotEmail").value = document.getElementById("loginEmail").value.trim();
+      }
+    });
+    forgotForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("forgotStatus");
+      try {
+        const res = await api("/api/auth/forgot", {
+          method: "POST",
+          body: JSON.stringify({ email: document.getElementById("forgotEmail").value.trim() }),
+        });
+        status.style.color = "var(--sage)";
+        status.textContent = res.message;
+        toast("Password reset link dispatched (simulated).", "success");
+      } catch (err) {
+        status.style.color = "var(--danger)";
+        status.textContent = err.message;
+      }
+    });
+
+    // Sign In submit
     document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      showErr("loginError", "");
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
       try {
         const res = await api("/api/auth/login", {
           method: "POST",
           body: JSON.stringify({
             email: document.getElementById("loginEmail").value.trim(),
             password: document.getElementById("loginPassword").value,
+            remember_me: Boolean(document.getElementById("loginRemember")?.checked),
           }),
         });
         toast(res.message, "success");
         const dest = res.user.role === "admin" ? "/admin" : "/";
-        setTimeout(() => (window.location.href = dest), 450);
+        setTimeout(() => (window.location.href = dest), 400);
       } catch (err) {
+        showErr("loginError", err.message);
         toast(err.message, "error");
+        btn.disabled = false;
+        btn.textContent = "Sign In";
       }
     });
 
+    // Create Account submit
     document.getElementById("registerForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      showErr("registerError", "");
+      const password = document.getElementById("regPassword").value;
+      const confirmPw = document.getElementById("regPasswordConfirm")?.value ?? password;
+      if (password !== confirmPw) {
+        showErr("registerError", "Passwords do not match.");
+        return;
+      }
+      const btn = document.getElementById("registerSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
       try {
         const res = await api("/api/auth/register", {
           method: "POST",
           body: JSON.stringify({
             name: document.getElementById("regName").value.trim(),
             email: document.getElementById("regEmail").value.trim(),
-            password: document.getElementById("regPassword").value,
+            password,
+            remember_me: true,
           }),
         });
         toast(res.message, "success");
-        setTimeout(() => (window.location.href = "/"), 450);
+        setTimeout(() => (window.location.href = "/"), 400);
       } catch (err) {
+        showErr("registerError", err.message);
         toast(err.message, "error");
+        btn.disabled = false;
+        btn.textContent = "Create Account";
       }
     });
   }

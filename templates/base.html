@@ -53,20 +53,36 @@
         </a>
 
         {% if current_user %}
-          <button type="button" class="icon-btn" id="navLogoutBtn" title="Sign out ({{ current_user.name }})">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-            <span class="text-sm">{{ current_user.name.split()[0] }}</span>
-          </button>
+          <div class="account-menu" id="accountMenu">
+            <button type="button" class="account-trigger" id="accountTrigger" aria-expanded="false" aria-haspopup="menu">
+              <span class="account-avatar">{{ (current_user.name.split()[0][0] ~ (current_user.name.split()[-1][0] if current_user.name.split()|length > 1 else '')) | upper }}</span>
+              <span class="account-name text-sm">{{ current_user.name.split()[0] }}</span>
+              <svg class="account-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="account-dropdown" id="accountDropdown" role="menu">
+              <div class="account-dropdown-head">
+                <strong>{{ current_user.name }}</strong>
+                <span class="text-xs text-muted">{{ current_user.email }}</span>
+                <span class="badge {% if current_user.role == 'admin' %}badge-accent{% else %}badge-sage{% endif %} mt-1">
+                  {{ 'Curator Admin' if current_user.role == 'admin' else 'Member Account' }}
+                </span>
+              </div>
+              <a href="{{ url_for('orders_page') }}" class="account-item" role="menuitem">My Orders</a>
+              <a href="{{ url_for('orders_page') }}#wishlist" class="account-item" role="menuitem">Saved Wishlist</a>
+              {% if current_user.role == 'admin' %}
+                <a href="{{ url_for('admin_page') }}" class="account-item" role="menuitem">Studio Console</a>
+              {% endif %}
+              <div class="account-divider"></div>
+              <button type="button" class="account-item account-signout" id="navLogoutBtn" role="menuitem">Sign Out</button>
+            </div>
+          </div>
         {% else %}
-          <a href="{{ url_for('auth_page') }}" class="icon-btn" id="navSignInLink" aria-label="Sign in">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <a href="{{ url_for('auth_page') }}" class="btn btn-primary btn-sm nav-signin-btn" id="navSignInLink" aria-label="Sign in or create account">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
-            <span class="text-sm">Sign In</span>
+            <span>Sign In</span>
           </a>
         {% endif %}
 

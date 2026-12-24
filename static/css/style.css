@@ -2706,4 +2706,218 @@ body.reveal-ready .curtain-reveal.is-visible::after {
   }
 }
 
+/* ==========================================================================
+   Account Dropdown Menu & Enhanced Auth UI
+   ========================================================================== */
+
+.nav-signin-btn {
+  padding: 0.48rem 1rem !important;
+  font-size: 0.82rem !important;
+  gap: 0.4rem !important;
+}
+
+.account-menu {
+  position: relative;
+}
+
+.account-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.68rem 0.3rem 0.3rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.account-trigger:hover {
+  background: var(--bg-linen);
+  border-color: var(--ink-soft);
+}
+
+.account-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #f9f7f3;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.account-chevron {
+  transition: transform 0.25s var(--ease);
+  color: var(--ink-muted);
+}
+
+.account-menu.open .account-chevron {
+  transform: rotate(180deg);
+}
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 235px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 0.5rem;
+  z-index: 120;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.2s var(--ease), transform 0.24s var(--ease), visibility 0.2s;
+}
+
+.account-menu.open .account-dropdown {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.account-dropdown-head {
+  padding: 0.65rem 0.75rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+}
+
+.account-dropdown-head strong {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.account-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0.58rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.87rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+
+.account-item:hover {
+  background: var(--bg-linen);
+  color: var(--ink);
+}
+
+.account-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.35rem 0;
+}
+
+.account-signout {
+  color: var(--danger);
+}
+
+.account-signout:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+@media (max-width: 520px) {
+  .account-name {
+    display: none;
+  }
+  .nav-signin-btn span {
+    display: inline;
+  }
+  .nav-signin-btn {
+    padding: 0.44rem 0.78rem !important;
+  }
+}
+
+/* Password Field with Show/Hide Toggle */
+.pw-field {
+  position: relative;
+}
+
+.pw-field .form-control {
+  padding-right: 3.8rem;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.28rem 0.4rem;
+  border-radius: var(--radius-xs);
+  transition: color 0.2s, background 0.2s;
+}
+
+.pw-toggle:hover {
+  color: var(--ink);
+  background: var(--bg-linen);
+}
+
+/* Password Strength Meter */
+.strength-meter {
+  height: 4px;
+  width: 100%;
+  background: var(--bg-stone);
+  border-radius: var(--radius-full);
+  margin-top: 0.45rem;
+  overflow: hidden;
+}
+
+.strength-bar {
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-full);
+  transition: width 0.28s var(--ease), background-color 0.28s var(--ease);
+}
+
+/* Forgot Password Link & Inline Box */
+.auth-text-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-text-link:hover {
+  color: var(--accent-hover);
+}
+
+.forgot-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--bg-linen);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  animation: tabReveal 0.28s var(--ease) both;
+}
+
+
 
